@@ -1,0 +1,204 @@
+/* base.htmlが読み込むCSSの入口。共通変数・部品・画面配置を読み込んだ後、文字・余白・操作時の表示を全画面でそろえる。 */
+/* このファイルの定義より先に、対応する共通設定を読み込む。 */
+@import url('./tokens.css');
+/* このファイルの定義より先に、対応する共通設定を読み込む。 */
+@import url('./components.css');
+/* このファイルの定義より先に、対応する共通設定を読み込む。 */
+@import url('./layout.css');
+/* このファイルの定義より先に、対応する共通設定を読み込む。 */
+@import url('./trading.css');
+/* 幅の計算に内側余白と枠線を含め、画面幅を超えにくくする。 */
+*, *::before, *::after {
+    /* 幅と高さに余白・枠線を含めるかを「border-box」にする。 */
+    box-sizing: border-box;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「html」に一致する要素へ、以下の装飾を適用する。 */
+html {
+    /* 文字の大きさを「16px」にする。 */
+    font-size: 16px;
+    /* 対応ブラウザーでの文字の輪郭補正を「antialiased」にする。 */
+    -webkit-font-smoothing: antialiased;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 背景・文字色・基本書体を共通変数と合わせる。 */
+body {
+    /* 外側の余白を「0」にする。 */
+    margin: 0;
+    /* 背景を「var(--bg-primary)」にする。 */
+    background: var(--bg-primary);
+    /* 文字の色を「var(--text-primary)」にする。 */
+    color: var(--text-primary);
+    /* 書体・太さ・大きさの一括指定を「1rem/1.65 system-ui, -apple-system, 'Hiragino Sans', 'Yu Gothic', sans-serif」にする。 */
+    font: 1rem/1.65 system-ui, -apple-system, 'Hiragino Sans', 'Yu Gothic', sans-serif;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「h1, h2, h3, p」に一致する要素へ、以下の装飾を適用する。 */
+h1, h2, h3, p {
+    /* 外側余白の上側を「0」にする。 */
+    margin-top: 0;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「h1」に一致する要素へ、以下の装飾を適用する。 */
+h1 {
+    /* 外側余白の下側を「var(--space-6)」にする。 */
+    margin-bottom: var(--space-6);
+    /* 文字の大きさを「clamp(1.7rem, 3.6vw, 2.5rem)」にする。 */
+    font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+    /* 行の高さを「1.4」にする。 */
+    line-height: 1.4;
+    /* 文字同士の間隔を「-.025em」にする。 */
+    letter-spacing: -.025em;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「h2」に一致する要素へ、以下の装飾を適用する。 */
+h2 {
+    /* 外側余白の下側を「var(--space-4)」にする。 */
+    margin-bottom: var(--space-4);
+    /* 文字の大きさを「1.125rem」にする。 */
+    font-size: 1.125rem;
+    /* 行の高さを「1.5」にする。 */
+    line-height: 1.5;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「h3」に一致する要素へ、以下の装飾を適用する。 */
+h3 {
+    /* 外側余白の下側を「var(--space-2)」にする。 */
+    margin-bottom: var(--space-2);
+    /* 文字の大きさを「1rem」にする。 */
+    font-size: 1rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「p」に一致する要素へ、以下の装飾を適用する。 */
+p {
+    /* 外側余白の下側を「var(--space-4)」にする。 */
+    margin-bottom: var(--space-4);
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「a」に一致する要素へ、以下の装飾を適用する。 */
+a {
+    /* 文字の色を「var(--color-primary)」にする。 */
+    color: var(--color-primary);
+    /* 文字から下線までの距離を「.25em」にする。 */
+    text-underline-offset: .25em;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「button, input, select」に一致する要素へ、以下の装飾を適用する。 */
+button, input, select {
+    /* 書体・太さ・大きさの一括指定を「inherit」にする。 */
+    font: inherit;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「button, a, input, select」に一致する要素へ、以下の装飾を適用する。 */
+button, a, input, select {
+    /* タップ時の強調色を「transparent」にする。 */
+    -webkit-tap-highlight-color: transparent;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* キーボードで選択中の場所を見失わないよう、輪郭を表示する。 */
+:focus-visible {
+    /* 選択時などの輪郭線を「3px solid var(--color-warning)」にする。 */
+    outline: 3px solid var(--color-warning);
+    /* 輪郭線を枠から離す距離を「3px」にする。 */
+    outline-offset: 3px;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「::selection」に一致する要素へ、以下の装飾を適用する。 */
+::selection {
+    /* 背景を「#5c5cb5」にする。 */
+    background: #5c5cb5;
+    /* 文字の色を「white」にする。 */
+    color: white;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* JavaScriptがhiddenを切り替える要素を確実に非表示にする。 */
+[hidden] {
+    /* 要素の並べ方・表示方法を「none !important」にする。 */
+    display: none !important;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「small」に一致する要素へ、以下の装飾を適用する。 */
+small {
+    /* 文字の大きさを「.875rem」にする。 */
+    font-size: .875rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* プラスの表示色。マイナスは次のクラスで設定する。 */
+.positive {
+    /* 文字の色を「var(--color-buy) !important」にする。 */
+    color: var(--color-buy) !important;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.negative」に一致する要素へ、以下の装飾を適用する。 */
+.negative {
+    /* 文字の色を「var(--color-sell) !important」にする。 */
+    color: var(--color-sell) !important;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 補足文を本文より控えめな色にする。 */
+.muted, .field-help {
+    /* 文字の色を「var(--text-secondary)」にする。 */
+    color: var(--text-secondary);
+    /* 文字の大きさを「.875rem」にする。 */
+    font-size: .875rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.field-help」に一致する要素へ、以下の装飾を適用する。 */
+.field-help {
+    /* 外側余白の上側を「var(--space-3)」にする。 */
+    margin-top: var(--space-3);
+    /* 外側余白の下側を「0」にする。 */
+    margin-bottom: 0;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.eyebrow」に一致する要素へ、以下の装飾を適用する。 */
+.eyebrow {
+    /* 文字の色を「var(--color-primary)」にする。 */
+    color: var(--color-primary);
+    /* 文字の大きさを「.875rem」にする。 */
+    font-size: .875rem;
+    /* 文字の太さを「650」にする。 */
+    font-weight: 650;
+    /* 文字同士の間隔を「.08em」にする。 */
+    letter-spacing: .08em;
+    /* 外側余白の下側を「var(--space-2)」にする。 */
+    margin-bottom: var(--space-2);
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.lead」に一致する要素へ、以下の装飾を適用する。 */
+.lead {
+    /* 文字の色を「var(--text-secondary)」にする。 */
+    color: var(--text-secondary);
+    /* 文字の大きさを「1.0625rem」にする。 */
+    font-size: 1.0625rem;
+    /* 行の高さを「1.9」にする。 */
+    line-height: 1.9;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.full-width」に一致する要素へ、以下の装飾を適用する。 */
+.full-width {
+    /* 横幅を「100%」にする。 */
+    width: 100%;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}

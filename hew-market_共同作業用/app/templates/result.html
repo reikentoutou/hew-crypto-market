@@ -1,0 +1,264 @@
+{# 個人の確定結果画面。entry.resultは終了時に保存された集計値で、現在価格から再計算しない。pages/result.jsはチャートだけを追加表示する。 #}
+{% extends 'base.html' %}
+{# bodyの画面名を設定する。JavaScriptはこの名前で起動する処理を選ぶ。 #}
+{% block page %}result{% endblock %}
+{# 共通レイアウトに差し込む、この画面の本文を定義する。 #}
+{% block content %}
+    {# 関連する表示をまとめ、配置や更新の単位にする。「page-heading」はCSSの装飾やJavaScriptから参照する目印。 #}
+    <div class="page-heading">
+        {# 関連する表示をまとめ、配置や更新の単位にする。 #}
+        <div>
+            {# 説明や案内の文章。「eyebrow」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <p class="eyebrow">ROUND {{ round.number }} / COMPLETE</p>
+            {# 画面全体の見出し。 #}
+            <h1>{{ entry.nickname }}さんの体験結果</h1>
+        {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </div>
+        {# 行内の文字や値を装飾・更新するための範囲。「badge」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <span class="badge">確定済み</span>
+    {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+    </div>
+    {# 説明や案内の文章。「source-label」はCSSの装飾やJavaScriptから参照する目印。 #}
+    <p class="source-label">{{ round.source.label }} / この結果は以後変わりません。</p>
+    {# 関連する表示をまとめ、配置や更新の単位にする。「result-layout」はCSSの装飾やJavaScriptから参照する目印。 #}
+    <div class="result-layout">
+        {# ひとまとまりの本文を区切る。「panel result-summary」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <section class="panel result-summary">
+            {# 説明や案内の文章。 #}
+            <p>最終総資産</p>
+            {# 重要な値や文字を強調する。「result-number」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <strong class="result-number">
+                {# 終了時に確定した総資産を表示用に小数2桁へ整える。内部の判定精度とは分ける。 #}
+                {{ entry.result.total|coin }}
+                {# 単位や補足を表示する。 #}
+                <small>HEWCoin</small>
+            {# 「strong」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+            </strong>
+            {# 説明や案内の文章。「result-change {{ 'positive' if entry.result.profit >= 0 else 'negative' }}」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <p class="result-change {{ 'positive' if entry.result.profit >= 0 else 'negative' }}">初期資金から {{ '%+.2f'|format(entry.result.profit) }} HEWCoin</p>
+            {# 関連する表示をまとめ、配置や更新の単位にする。「portfolio-stats」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <div class="portfolio-stats">
+                {# 関連する表示をまとめ、配置や更新の単位にする。 #}
+                <div>
+                    {# 行内の文字や値を装飾・更新するための範囲。 #}
+                    <span>使わずに残った資金</span>
+                    {# 重要な値や文字を強調する。 #}
+                    <strong>{{ entry.result.balance|coin }}</strong>
+                {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </div>
+                {# 関連する表示をまとめ、配置や更新の単位にする。 #}
+                <div>
+                    {# 行内の文字や値を装飾・更新するための範囲。 #}
+                    <span>保有分の評価額</span>
+                    {# 重要な値や文字を強調する。 #}
+                    <strong>{{ entry.result.token_value|coin }}</strong>
+                {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </div>
+            {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+            </div>
+            {# 説明や案内の文章。「field-help」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <p class="field-help">最初の資金は{{ entry.initial_balance|coin }} HEWCoin。保有トークンは終了時の価格で評価しています。</p>
+            {# 関連する表示をまとめ、配置や更新の単位にする。「actions」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <div class="actions">
+                {# 別のURLへ移動するリンク。「button button-primary」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <a class="button button-primary" href="{{ url_for('pages.ranking', round=round.id) }}">この回のランキング</a>
+                {# 別のURLへ移動するリンク。「button button-secondary」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <a class="button button-secondary" href="{{ url_for('pages.register') }}">次の受付を確認</a>
+            {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+            </div>
+        {# 「section」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </section>
+        {# ひとまとまりの本文を区切る。「panel」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <section class="panel">
+            {# 関連する表示をまとめ、配置や更新の単位にする。「panel-heading」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <div class="panel-heading">
+                {# 内容のまとまりの見出し。 #}
+                <h2>3分間の値動き</h2>
+                {# 行内の文字や値を装飾・更新するための範囲。「muted」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <span class="muted">開始価格を10に統一</span>
+            {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+            </div>
+            {# 関連する表示をまとめ、配置や更新の単位にする。「result-chart」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <div class="result-chart">
+                {# 終了後の全価格履歴をresult.jsが取得し、3銘柄を重ねて表示する。 #}
+                <canvas id="result-chart" aria-label="体験した3コインの価格推移">
+                {# 「canvas」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </canvas>
+            {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+            </div>
+            {# 関連する表示をまとめ、配置や更新の単位にする。「chart-legend」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <div class="chart-legend">
+                {# 行内の文字や値を装飾・更新するための範囲。「legend-game」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <span class="legend-game">GAME</span>
+                {# 行内の文字や値を装飾・更新するための範囲。「legend-cg」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <span class="legend-cg">CG</span>
+                {# 行内の文字や値を装飾・更新するための範囲。「legend-web」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <span class="legend-web">WEB</span>
+            {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+            </div>
+        {# 「section」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </section>
+    {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+    </div>
+    {# ひとまとまりの本文を区切る。「panel」はCSSの装飾やJavaScriptから参照する目印。 #}
+    <section class="panel">
+        {# 関連する表示をまとめ、配置や更新の単位にする。「panel-heading」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <div class="panel-heading">
+            {# 内容のまとまりの見出し。 #}
+            <h2>コイン別の損益</h2>
+            {# 行内の文字や値を装飾・更新するための範囲。「muted」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <span class="muted">単位：HEWCoin</span>
+        {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </div>
+        {# 関連する表示をまとめ、配置や更新の単位にする。「table-scroll」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <div class="table-scroll">
+            {# 一覧を行と列の表で表示する。 #}
+            <table>
+                {# 表の列見出し部分。 #}
+                <thead>
+                    {# 表の1行。 #}
+                    <tr>
+                        {# 表の項目名を示すマス。 #}
+                        <th>コイン</th>
+                        {# 表の項目名を示すマス。 #}
+                        <th>購入に使った額</th>
+                        {# 表の項目名を示すマス。 #}
+                        <th>売却で受け取った額</th>
+                        {# 表の項目名を示すマス。 #}
+                        <th>残存評価額</th>
+                        {# 表の項目名を示すマス。 #}
+                        <th>損益</th>
+                        {# 表の項目名を示すマス。 #}
+                        <th>判定</th>
+                    {# 「tr」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                    </tr>
+                {# 「thead」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </thead>
+                {# 表のデータ部分。 #}
+                <tbody>
+                    {# コインごとに購入額・売却額・残存評価額を並べる。未取引は勝敗の集計に含めない。 #}
+                    {% for symbol, coin in entry.result.coins.items() %}
+                        {# 表の1行。 #}
+                        <tr>
+                            {# 表の項目名を示すマス。 #}
+                            <th>{{ symbol }}</th>
+                            {# 表の値を表示するマス。 #}
+                            <td>{{ coin.bought|coin }}</td>
+                            {# 表の値を表示するマス。 #}
+                            <td>{{ coin.sold|coin }}</td>
+                            {# 表の値を表示するマス。 #}
+                            <td>{{ coin.value|coin }}</td>
+                            {# 表の値を表示するマス。「{{ 'positive' if coin.profit > 0 else 'negative' if coin.profit < 0 else '' }}」はCSSの装飾やJavaScriptから参照する目印。 #}
+                            <td class="{{ 'positive' if coin.profit > 0 else 'negative' if coin.profit < 0 else '' }}">{{ coin.profit|coin if coin.traded else '—' }}</td>
+                            {# 表の値を表示するマス。 #}
+                            <td>{{ {'win':'勝ち','loss':'負け','draw':'引き分け'}[coin.outcome] if coin.traded else '未取引' }}</td>
+                        {# 「tr」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                        </tr>
+                    {# 1件ずつ繰り返す表示の範囲をここで終える。 #}
+                    {% endfor %}
+                {# 「tbody」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </tbody>
+            {# 「table」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+            </table>
+        {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </div>
+        {# 説明や案内の文章。「field-help」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <p class="field-help">損益 ＝ 売却額 ＋ 残存評価額 − 購入額。勝敗は小数第8位までの確定値で判定し、表は小数第2位で表示しています。</p>
+    {# 「section」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+    </section>
+    {# 関連する表示をまとめ、配置や更新の単位にする。「help-grid」はCSSの装飾やJavaScriptから参照する目印。 #}
+    <div class="help-grid">
+        {# ひとまとまりの本文を区切る。 #}
+        <section>
+            {# 補足項目の見出し。 #}
+            <h3>売っていなくても資産になる</h3>
+            {# 説明や案内の文章。 #}
+            <p>残ったコインも総資産に含まれます。ただし、売るまでは手元のHEWCoinではありません。</p>
+        {# 「section」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </section>
+        {# ひとまとまりの本文を区切る。 #}
+        <section>
+            {# 補足項目の見出し。 #}
+            <h3>タイミングで結果が変わる</h3>
+            {# 説明や案内の文章。 #}
+            <p>同じ値動きでも、いつ・いくら売買したかで損益が変わります。今回の履歴と照らしてみましょう。</p>
+        {# 「section」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </section>
+        {# ひとまとまりの本文を区切る。 #}
+        <section>
+            {# 補足項目の見出し。 #}
+            <h3>今回の結果は未来の予測ではない</h3>
+            {# 説明や案内の文章。 #}
+            <p>過去データによる短時間の模擬体験です。実際の投資利益を保証しません。</p>
+        {# 「section」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </section>
+    {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+    </div>
+    {# ひとまとまりの本文を区切る。「panel」はCSSの装飾やJavaScriptから参照する目印。 #}
+    <section class="panel">
+        {# 内容のまとまりの見出し。 #}
+        <h2>すべての取引</h2>
+        {# 関連する表示をまとめ、配置や更新の単位にする。「table-scroll」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <div class="table-scroll">
+            {# 一覧を行と列の表で表示する。 #}
+            <table>
+                {# 表の列見出し部分。 #}
+                <thead>
+                    {# 表の1行。 #}
+                    <tr>
+                        {# 表の項目名を示すマス。 #}
+                        <th>経過</th>
+                        {# 表の項目名を示すマス。 #}
+                        <th>銘柄</th>
+                        {# 表の項目名を示すマス。 #}
+                        <th>操作</th>
+                        {# 表の項目名を示すマス。 #}
+                        <th>金額</th>
+                        {# 表の項目名を示すマス。 #}
+                        <th>数量</th>
+                        {# 表の項目名を示すマス。 #}
+                        <th>価格</th>
+                    {# 「tr」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                    </tr>
+                {# 「thead」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </thead>
+                {# 表のデータ部分。 #}
+                <tbody>
+                    {# すべての約定記録を新しい順に表示する。取引画面の直近20件表示とは範囲が異なる。 #}
+                    {% for trade in entry.trades|reverse %}
+                        {# 表の1行。 #}
+                        <tr>
+                            {# 表の値を表示するマス。 #}
+                            <td>{{ (trade.executed_at-round.started_at)|int }}秒</td>
+                            {# 表の項目名を示すマス。 #}
+                            <th>{{ trade.symbol }}</th>
+                            {# 表の値を表示するマス。 #}
+                            <td>{{ '購入' if trade.side=='buy' else '売却' }}</td>
+                            {# 表の値を表示するマス。 #}
+                            <td>{{ trade.amount|coin }}</td>
+                            {# 表の値を表示するマス。 #}
+                            <td>{{ trade.quantity|qty }}</td>
+                            {# 表の値を表示するマス。 #}
+                            <td>{{ trade.price|qty }}</td>
+                        {# 「tr」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                        </tr>
+                    {# 直前の条件に当てはまらない場合、または繰り返すデータがない場合の表示。 #}
+                    {% else %}
+                        {# 表の1行。 #}
+                        <tr>
+                            {# 表の値を表示するマス。「empty-cell」はCSSの装飾やJavaScriptから参照する目印。 #}
+                            <td colspan="6" class="empty-cell">今回は取引していません。資金はそのまま残っています。</td>
+                        {# 「tr」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                        </tr>
+                    {# 1件ずつ繰り返す表示の範囲をここで終える。 #}
+                    {% endfor %}
+                {# 「tbody」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </tbody>
+            {# 「table」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+            </table>
+        {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </div>
+    {# 「section」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+    </section>
+{# 共通レイアウトへ差し込む部分の定義をここで終える。 #}
+{% endblock %}

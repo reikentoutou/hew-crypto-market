@@ -1,0 +1,200 @@
+{# ランキング画面。routes/pages.pyからrounds・selected・personal・coinsを受け取る。個人は選択したラウンド内、コイン別は同じ価格データ種別の確定体験を集計する。 #}
+{% extends 'base.html' %}
+{# bodyの画面名を設定する。JavaScriptはこの名前で起動する処理を選ぶ。 #}
+{% block page %}ranking{% endblock %}
+{# 共通レイアウトに差し込む、この画面の本文を定義する。 #}
+{% block content %}
+    {# 関連する表示をまとめ、配置や更新の単位にする。「page-heading」はCSSの装飾やJavaScriptから参照する目印。 #}
+    <div class="page-heading">
+        {# 関連する表示をまとめ、配置や更新の単位にする。 #}
+        <div>
+            {# 説明や案内の文章。「eyebrow」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <p class="eyebrow">LEADERBOARD</p>
+            {# 画面全体の見出し。 #}
+            <h1>みんなの体験結果</h1>
+        {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </div>
+        {# クリックやキーボードで実行する操作。「button button-secondary」はCSSの装飾やJavaScriptから参照する目印。typeがsubmitならフォーム送信、buttonならJavaScriptなどの操作に使う。 #}
+        <button class="button button-secondary" type="button" data-reload>最新の結果を表示</button>
+    {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+    </div>
+    {# GETでラウンドIDを指定し、同じ条件で体験した個人同士を比較する。データは変更しない。 #}
+    <form class="round-filter" method="get">
+        {# 対応する入力欄の名前や選択肢を示す。 #}
+        <label for="round">比較するラウンド</label>
+        {# 一覧から選ぶ入力欄。「round」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <select name="round" id="round">
+            {# 「for round in rounds」で対象を順番に取り出し、同じ形の表示を繰り返す。 #}
+            {% for round in rounds %}
+                {# 選択一覧の1項目。 #}
+                <option value="{{ round.id }}" {% if selected and selected.id==round.id %}selected{% endif %}>第{{ round.number }}回 / {{ '確定' if round.status=='finished' else '未確定' }}</option>
+            {# 1件ずつ繰り返す表示の範囲をここで終える。 #}
+            {% endfor %}
+        {# 「select」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </select>
+        {# クリックやキーボードで実行する操作。「button button-secondary」はCSSの装飾やJavaScriptから参照する目印。typeがsubmitならフォーム送信、buttonならJavaScriptなどの操作に使う。 #}
+        <button class="button button-secondary" type="submit">表示する</button>
+    {# 「form」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+    </form>
+    {# ひとまとまりの本文を区切る。「panel」はCSSの装飾やJavaScriptから参照する目印。 #}
+    <section class="panel">
+        {# 関連する表示をまとめ、配置や更新の単位にする。「panel-heading」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <div class="panel-heading">
+            {# 内容のまとまりの見出し。 #}
+            <h2>
+                {# 画面に表示する本文またはラベル。ここでの文字は処理名ではなく表示内容。 #}
+                個人ランキング
+                {# 「if selected」の条件に当てはまる場合だけ、続く内容を表示する。 #}
+                {% if selected %}
+                    {# 画面に表示する本文またはラベル。ここでの文字は処理名ではなく表示内容。 #}
+                    / 第{{ selected.number }}回
+                {# 条件による表示の切り替えをここで終える。 #}
+                {% endif %}
+            {# 「h2」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+            </h2>
+            {# 行内の文字や値を装飾・更新するための範囲。「muted」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <span class="muted">最終総資産で比較</span>
+        {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </div>
+        {# 関連する表示をまとめ、配置や更新の単位にする。「table-scroll」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <div class="table-scroll">
+            {# 一覧を行と列の表で表示する。 #}
+            <table>
+                {# 表の列見出し部分。 #}
+                <thead>
+                    {# 表の1行。 #}
+                    <tr>
+                        {# 表の項目名を示すマス。 #}
+                        <th>順位</th>
+                        {# 表の項目名を示すマス。 #}
+                        <th>ニックネーム</th>
+                        {# 表の項目名を示すマス。 #}
+                        <th>最終総資産（HEWCoin）</th>
+                    {# 「tr」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                    </tr>
+                {# 「thead」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </thead>
+                {# 表のデータ部分。 #}
+                <tbody>
+                    {# サービス側で順位付けした確定結果を表示する。同額は同順位になる。 #}
+                    {% for row in personal %}
+                        {# 表の1行。 #}
+                        <tr>
+                            {# 表の値を表示するマス。 #}
+                            <td>
+                                {# 行内の文字や値を装飾・更新するための範囲。「rank-number」はCSSの装飾やJavaScriptから参照する目印。 #}
+                                <span class="rank-number">{{ row.rank }}</span>
+                            {# 「td」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                            </td>
+                            {# 表の項目名を示すマス。 #}
+                            <th>{{ row.nickname }}</th>
+                            {# 表の値を表示するマス。 #}
+                            <td>{{ row.total|coin }}</td>
+                        {# 「tr」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                        </tr>
+                    {# 直前の条件に当てはまらない場合、または繰り返すデータがない場合の表示。 #}
+                    {% else %}
+                        {# 表の1行。 #}
+                        <tr>
+                            {# 表の値を表示するマス。「empty-cell」はCSSの装飾やJavaScriptから参照する目印。 #}
+                            <td colspan="3" class="empty-cell">結果はまだ確定していません。ラウンド終了後に表示します。</td>
+                        {# 「tr」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                        </tr>
+                    {# 1件ずつ繰り返す表示の範囲をここで終える。 #}
+                    {% endfor %}
+                {# 「tbody」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </tbody>
+            {# 「table」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+            </table>
+        {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </div>
+        {# 説明や案内の文章。「field-help」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <p class="field-help">同じラウンド内だけで比較します。同額は同順位（1位・1位・3位）です。</p>
+    {# 「section」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+    </section>
+    {# ひとまとまりの本文を区切る。「panel」はCSSの装飾やJavaScriptから参照する目印。 #}
+    <section class="panel">
+        {# 関連する表示をまとめ、配置や更新の単位にする。「panel-heading」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <div class="panel-heading">
+            {# 内容のまとまりの見出し。 #}
+            <h2>コイン別ランキング</h2>
+            {# 行内の文字や値を装飾・更新するための範囲。「badge」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <span class="badge">展示累計</span>
+        {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </div>
+        {# 説明や案内の文章。「muted」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <p class="muted">{{ selected.source.label if selected else 'Bitcoin過去データ' }}の体験のみ集計。再参加は別体験として数えます。</p>
+        {# 関連する表示をまとめ、配置や更新の単位にする。「table-scroll」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <div class="table-scroll">
+            {# 一覧を行と列の表で表示する。 #}
+            <table>
+                {# 表の列見出し部分。 #}
+                <thead>
+                    {# 表の1行。 #}
+                    <tr>
+                        {# 表の項目名を示すマス。 #}
+                        <th>コイン</th>
+                        {# 表の項目名を示すマス。 #}
+                        <th>取引体験数</th>
+                        {# 表の項目名を示すマス。 #}
+                        <th>勝ち</th>
+                        {# 表の項目名を示すマス。 #}
+                        <th>負け</th>
+                        {# 表の項目名を示すマス。 #}
+                        <th>引き分け</th>
+                        {# 表の項目名を示すマス。 #}
+                        <th>勝率</th>
+                        {# 表の項目名を示すマス。 #}
+                        <th>購入体験数</th>
+                    {# 「tr」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                    </tr>
+                {# 「thead」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </thead>
+                {# 表のデータ部分。 #}
+                <tbody>
+                    {# コイン別の勝ち・負け・引き分け・勝率を表示する。勝率は取引した体験数を分母とする。 #}
+                    {% for coin in coins %}
+                        {# 表の1行。 #}
+                        <tr>
+                            {# 表の項目名を示すマス。 #}
+                            <th>{{ coin.symbol }}</th>
+                            {# 表の値を表示するマス。 #}
+                            <td>{{ coin.count }}</td>
+                            {# 表の値を表示するマス。「positive」はCSSの装飾やJavaScriptから参照する目印。 #}
+                            <td class="positive">{{ coin.wins }}</td>
+                            {# 表の値を表示するマス。 #}
+                            <td>{{ coin.losses }}</td>
+                            {# 表の値を表示するマス。 #}
+                            <td>{{ coin.draws }}</td>
+                            {# 表の値を表示するマス。 #}
+                            <td>
+                                {# 重要な値や文字を強調する。 #}
+                                <strong>{{ coin.rate|percent }}</strong>
+                            {# 「td」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                            </td>
+                            {# 表の値を表示するマス。 #}
+                            <td>{{ coin.purchases }}</td>
+                        {# 「tr」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                        </tr>
+                    {# 1件ずつ繰り返す表示の範囲をここで終える。 #}
+                    {% endfor %}
+                {# 「tbody」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </tbody>
+            {# 「table」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+            </table>
+        {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </div>
+        {# 関連する表示をまとめ、配置や更新の単位にする。「learning-note」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <div class="learning-note">
+            {# 行内の文字や値を装飾・更新するための範囲。「note-mark」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <span class="note-mark" aria-hidden="true">i</span>
+            {# 説明や案内の文章。 #}
+            <p>勝率は「取引した体験のうち、利益が出た割合」。人気は「購入した体験数」です。違うラウンドの値動きは同一条件ではなく、コインの優劣や将来性を示すものではありません。</p>
+        {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </div>
+        {# 説明や案内の文章。「field-help」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <p class="field-help">勝率の分母には引き分けを含み、未取引は含みません。取引0件は勝率を表示しません。</p>
+    {# 「section」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+    </section>
+{# 共通レイアウトへ差し込む部分の定義をここで終える。 #}
+{% endblock %}

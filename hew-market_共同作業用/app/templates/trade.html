@@ -1,0 +1,344 @@
+{# 取引画面。routes/pages.pyがentry・round・state・amountsを渡す。初回はJinjaで表示し、その後はpages/trade.jsがAPIの状態を取得して更新する。各idはJavaScriptの参照先なので変更時は両方をそろえる。 #}
+{% extends 'base.html' %}
+{# 別テンプレートで定義した共通部品を、この画面から使えるようにする。 #}
+{% from 'components/common.html' import coin_mark %}
+{# bodyの画面名を設定する。JavaScriptはこの名前で起動する処理を選ぶ。 #}
+{% block page %}trade{% endblock %}
+{# 共通レイアウトに差し込む、この画面の本文を定義する。 #}
+{% block content %}
+    {# 参加IDは未確認注文のタブ保存先を分けるために使う。認証の判断自体はサーバーのセッションで行う。 #}
+    <div id="trading-desk" data-entry-id="{{ entry.id }}">
+        {# 関連する表示をまとめ、配置や更新の単位にする。「page-heading」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <div class="page-heading">
+            {# 関連する表示をまとめ、配置や更新の単位にする。 #}
+            <div>
+                {# 説明や案内の文章。「eyebrow」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <p class="eyebrow">ROUND {{ round.number }} / {{ entry.nickname }}</p>
+                {# 画面全体の見出し。 #}
+                <h1>トレーディングデスク</h1>
+            {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+            </div>
+            {# 関連する表示をまとめ、配置や更新の単位にする。「round-timer」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <div class="round-timer">
+                {# 行内の文字や値を装飾・更新するための範囲。 #}
+                <span>残り時間</span>
+                {# trade.jsがサーバーの残り時間を基準に更新する。終了判定の正式な基準はサーバー時刻。 #}
+                <strong id="remaining">03:00</strong>
+                {# 単位や補足を表示する。「connection-status」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <small id="connection-status">接続を確認中</small>
+            {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+            </div>
+        {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </div>
+        {# 関連する表示をまとめ、配置や更新の単位にする。「source-strip」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <div class="source-strip">
+            {# 行内の文字や値を装飾・更新するための範囲。「badge」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <span class="badge">{{ '過去データ' if round.source.kind=='historical' else 'サンプル' }}</span>
+            {# 説明や案内の文章。 #}
+            <p>{{ round.source.label }} / 過去12時間を3分で再生</p>
+            {# 行内の文字や値を装飾・更新するための範囲。「next-update」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <span id="next-update">価格は15秒ごとに更新</span>
+        {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </div>
+        {# state.tokensから銘柄選択ボタンを作る。data-symbolは共有状態の選択切り替えに使う。 #}
+        <div class="market-strip">
+            {# 「for token in state.tokens」で対象を順番に取り出し、同じ形の表示を繰り返す。 #}
+            {% for token in state.tokens %}
+                {# クリックやキーボードで実行する操作。「market-token」はCSSの装飾やJavaScriptから参照する目印。typeがsubmitならフォーム送信、buttonならJavaScriptなどの操作に使う。 #}
+                <button class="market-token" data-symbol="{{ token.symbol }}" type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}">
+                    {# 共通部品から銘柄の文字と識別色のコイン印を表示する。 #}
+                    {{ coin_mark(token.symbol) }}
+                    {# 行内の文字や値を装飾・更新するための範囲。 #}
+                    <span>
+                        {# 重要な値や文字を強調する。 #}
+                        <strong>{{ token.symbol }}</strong>
+                        {# 単位や補足を表示する。 #}
+                        <small>HEWCoin / token</small>
+                    {# 「span」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                    </span>
+                    {# 行内の文字や値を装飾・更新するための範囲。「token-quote」はCSSの装飾やJavaScriptから参照する目印。 #}
+                    <span class="token-quote">
+                        {# 重要な値や文字を強調する。「price-{{ token.symbol }}」はCSSの装飾やJavaScriptから参照する目印。 #}
+                        <strong id="price-{{ token.symbol }}">{{ token.price|coin }}</strong>
+                        {# 単位や補足を表示する。「change-{{ token.symbol }}」はCSSの装飾やJavaScriptから参照する目印。 #}
+                        <small id="change-{{ token.symbol }}">開始比 +0.00%</small>
+                    {# 「span」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                    </span>
+                {# 「button」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </button>
+            {# 1件ずつ繰り返す表示の範囲をここで終える。 #}
+            {% endfor %}
+        {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </div>
+        {# 関連する表示をまとめ、配置や更新の単位にする。「desk-grid」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <div class="desk-grid">
+            {# ひとまとまりの本文を区切る。「panel chart-panel」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <section class="panel chart-panel">
+                {# 関連する表示をまとめ、配置や更新の単位にする。「panel-heading」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <div class="panel-heading">
+                    {# 関連する表示をまとめ、配置や更新の単位にする。「chart-title」はCSSの装飾やJavaScriptから参照する目印。 #}
+                    <div class="chart-title">
+                        {# 内容のまとまりの見出し。「chart-symbol」はCSSの装飾やJavaScriptから参照する目印。 #}
+                        <h2 id="chart-symbol">GAME</h2>
+                        {# 行内の文字や値を装飾・更新するための範囲。「chart-price」はCSSの装飾やJavaScriptから参照する目印。 #}
+                        <span id="chart-price">10.00</span>
+                        {# 行内の文字や値を装飾・更新するための範囲。「chart-change」はCSSの装飾やJavaScriptから参照する目印。 #}
+                        <span id="chart-change" class="change-value">+0.00%</span>
+                    {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                    </div>
+                    {# 行内の文字や値を装飾・更新するための範囲。「muted」はCSSの装飾やJavaScriptから参照する目印。 #}
+                    <span class="muted">1時間足終値の短縮再生</span>
+                {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </div>
+                {# 関連する表示をまとめ、配置や更新の単位にする。「main-chart」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <div class="main-chart">
+                    {# PriceChartが選択コインの公開済み履歴を描く。未来の価格は受け取らない。 #}
+                    <canvas id="market-chart" aria-label="選択したコインの価格推移。下に現在価格と保有情報を表示します。">
+                    {# 「canvas」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                    </canvas>
+                    {# 説明や案内の文章。「chart-empty」はCSSの装飾やJavaScriptから参照する目印。 #}
+                    <p id="chart-empty">最初の価格です。15秒後に値動きが始まります。</p>
+                {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </div>
+                {# 関連する表示をまとめ、配置や更新の単位にする。「chart-caption」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <div class="chart-caption">
+                    {# 行内の文字や値を装飾・更新するための範囲。 #}
+                    <span>横軸：体験の経過時間</span>
+                    {# 行内の文字や値を装飾・更新するための範囲。 #}
+                    <span>縦軸：HEWCoin / token</span>
+                {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </div>
+                {# 関連する表示をまとめ、配置や更新の単位にする。「learning-note」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <div class="learning-note">
+                    {# 行内の文字や値を装飾・更新するための範囲。「note-mark」はCSSの装飾やJavaScriptから参照する目印。 #}
+                    <span class="note-mark" aria-hidden="true">i</span>
+                    {# 説明や案内の文章。 #}
+                    <p>人気を予測するゲームではありません。表示された値動きを見て、売買のタイミングを考えてみましょう。</p>
+                {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </div>
+            {# 「section」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+            </section>
+            {# 本文を補足する情報や操作欄をまとめる。「panel order-panel」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <aside class="panel order-panel">
+                {# 関連する表示をまとめ、配置や更新の単位にする。「panel-heading」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <div class="panel-heading">
+                    {# 内容のまとまりの見出し。 #}
+                    <h2>注文する</h2>
+                    {# 行内の文字や値を装飾・更新するための範囲。「selected-symbol」はCSSの装飾やJavaScriptから参照する目印。 #}
+                    <span id="selected-symbol" class="badge">GAME</span>
+                {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </div>
+                {# 関連する表示をまとめ、配置や更新の単位にする。「available-balance」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <div class="available-balance">
+                    {# 行内の文字や値を装飾・更新するための範囲。 #}
+                    <span>使える資金</span>
+                    {# 重要な値や文字を強調する。「balance」はCSSの装飾やJavaScriptから参照する目印。 #}
+                    <strong id="balance">{{ state.balance|coin }}</strong>
+                    {# 単位や補足を表示する。 #}
+                    <small>HEWCoin</small>
+                {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </div>
+                {# QuickTradeWidgetが送信イベントを受け取り、まず見積もりAPIへ問い合わせる。 #}
+                <form id="order-form">
+                    {# 関連する入力選択肢をまとめる。「segmented」はCSSの装飾やJavaScriptから参照する目印。 #}
+                    <fieldset class="segmented">
+                        {# 入力グループの見出し。 #}
+                        <legend>売買区分</legend>
+                        {# 対応する入力欄の名前や選択肢を示す。「buy-option」はCSSの装飾やJavaScriptから参照する目印。 #}
+                        <label class="buy-option">
+                            {# 入力値を受け取る。種類はradio、送信項目名は「side」。 #}
+                            <input type="radio" name="side" value="buy" checked>
+                            {# 行内の文字や値を装飾・更新するための範囲。 #}
+                            <span>買う</span>
+                        {# 「label」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                        </label>
+                        {# 対応する入力欄の名前や選択肢を示す。「sell-option」はCSSの装飾やJavaScriptから参照する目印。 #}
+                        <label class="sell-option">
+                            {# 入力値を受け取る。種類はradio、送信項目名は「side」。 #}
+                            <input type="radio" name="side" value="sell">
+                            {# 行内の文字や値を装飾・更新するための範囲。 #}
+                            <span>売る</span>
+                        {# 「label」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                        </label>
+                    {# 「fieldset」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                    </fieldset>
+                    {# 関連する入力選択肢をまとめる。「amount-options」はCSSの装飾やJavaScriptから参照する目印。 #}
+                    <fieldset class="amount-options">
+                        {# 入力グループの見出し。 #}
+                        <legend>取引額（HEWCoin）</legend>
+                        {# サーバー設定で許可した金額の選択肢。入力を改変した場合もPython側で検証する。 #}
+                        {% for amount in amounts %}
+                            {# 対応する入力欄の名前や選択肢を示す。 #}
+                            <label>
+                                {# 入力値を受け取る。種類はradio、送信項目名は「amount」。 #}
+                                <input type="radio" name="amount" value="{{ amount }}" {% if loop.first %}checked{% endif %}>
+                                {# 行内の文字や値を装飾・更新するための範囲。 #}
+                                <span>{{ amount }}</span>
+                            {# 「label」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                            </label>
+                        {# 1件ずつ繰り返す表示の範囲をここで終える。 #}
+                        {% endfor %}
+                    {# 「fieldset」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                    </fieldset>
+                    {# 関連する表示をまとめ、配置や更新の単位にする。「order-preview」はCSSの装飾やJavaScriptから参照する目印。 #}
+                    <div class="order-preview">
+                        {# 行内の文字や値を装飾・更新するための範囲。 #}
+                        <span>保有数量</span>
+                        {# 重要な値や文字を強調する。「selected-holding」はCSSの装飾やJavaScriptから参照する目印。 #}
+                        <strong id="selected-holding">0</strong>
+                    {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                    </div>
+                    {# クリックやキーボードで実行する操作。「review-order」はCSSの装飾やJavaScriptから参照する目印。typeがsubmitならフォーム送信、buttonならJavaScriptなどの操作に使う。 #}
+                    <button class="button button-buy full-width" id="review-order" type="submit" disabled>購入内容を確認</button>
+                {# 「form」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </form>
+                {# 説明や案内の文章。「field-help」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <p class="field-help">手数料なし。価格変更時は再確認します。</p>
+                {# 結果不明時は新規注文を増やさず、同じ注文IDで成立結果を確認する。 #}
+                <button class="button button-secondary full-width" id="retry-order" type="button" hidden>送信済み注文の結果を確認</button>
+                {# 説明や案内の文章。「order-feedback」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <p id="order-feedback" class="order-feedback" role="status" aria-live="polite">
+                {# 「p」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </p>
+            {# 「aside」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+            </aside>
+            {# PortfolioWidgetが残高と保有分の評価額を更新する。売買による保存値の更新はPython側が担当する。 #}
+            <section class="panel portfolio-panel">
+                {# 関連する表示をまとめ、配置や更新の単位にする。「panel-heading」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <div class="panel-heading">
+                    {# 内容のまとまりの見出し。 #}
+                    <h2>ポートフォリオ</h2>
+                    {# 行内の文字や値を装飾・更新するための範囲。「muted」はCSSの装飾やJavaScriptから参照する目印。 #}
+                    <span class="muted">あなたの現在の資産</span>
+                {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </div>
+                {# 関連する表示をまとめ、配置や更新の単位にする。「portfolio-stats」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <div class="portfolio-stats">
+                    {# 関連する表示をまとめ、配置や更新の単位にする。 #}
+                    <div>
+                        {# 行内の文字や値を装飾・更新するための範囲。 #}
+                        <span>総資産</span>
+                        {# 重要な値や文字を強調する。「total」はCSSの装飾やJavaScriptから参照する目印。 #}
+                        <strong id="total">{{ state.total|coin }}</strong>
+                    {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                    </div>
+                    {# 関連する表示をまとめ、配置や更新の単位にする。 #}
+                    <div>
+                        {# 行内の文字や値を装飾・更新するための範囲。 #}
+                        <span>保有分の評価額</span>
+                        {# 重要な値や文字を強調する。「holdings-value」はCSSの装飾やJavaScriptから参照する目印。 #}
+                        <strong id="holdings-value">0.00</strong>
+                    {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                    </div>
+                    {# 関連する表示をまとめ、配置や更新の単位にする。 #}
+                    <div>
+                        {# 行内の文字や値を装飾・更新するための範囲。 #}
+                        <span>初期資金からの増減</span>
+                        {# 重要な値や文字を強調する。「portfolio-profit」はCSSの装飾やJavaScriptから参照する目印。 #}
+                        <strong id="portfolio-profit">+0.00</strong>
+                    {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                    </div>
+                {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </div>
+                {# 関連する表示をまとめ、配置や更新の単位にする。「table-scroll」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <div class="table-scroll">
+                    {# 一覧を行と列の表で表示する。 #}
+                    <table>
+                        {# 表の列見出し部分。 #}
+                        <thead>
+                            {# 表の1行。 #}
+                            <tr>
+                                {# 表の項目名を示すマス。 #}
+                                <th>コイン</th>
+                                {# 表の項目名を示すマス。 #}
+                                <th>保有数量</th>
+                                {# 表の項目名を示すマス。 #}
+                                <th>現在の評価額</th>
+                            {# 「tr」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                            </tr>
+                        {# 「thead」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                        </thead>
+                        {# 表のデータ部分。 #}
+                        <tbody>
+                            {# 「for token in state.tokens」で対象を順番に取り出し、同じ形の表示を繰り返す。 #}
+                            {% for token in state.tokens %}
+                                {# 表の1行。 #}
+                                <tr>
+                                    {# 表の項目名を示すマス。 #}
+                                    <th>{{ token.symbol }}</th>
+                                    {# 表の値を表示するマス。「holding-{{ token.symbol }}」はCSSの装飾やJavaScriptから参照する目印。 #}
+                                    <td id="holding-{{ token.symbol }}">{{ token.quantity|qty }}</td>
+                                    {# 表の値を表示するマス。「value-{{ token.symbol }}」はCSSの装飾やJavaScriptから参照する目印。 #}
+                                    <td id="value-{{ token.symbol }}">{{ token.value|coin }}</td>
+                                {# 「tr」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                                </tr>
+                            {# 1件ずつ繰り返す表示の範囲をここで終える。 #}
+                            {% endfor %}
+                        {# 「tbody」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                        </tbody>
+                    {# 「table」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                    </table>
+                {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </div>
+                {# 説明や案内の文章。「field-help」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <p class="field-help">総資産 ＝ 使える資金 ＋ 保有分の評価額。保有分の評価は価格によって変わります。</p>
+            {# 「section」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+            </section>
+            {# ひとまとまりの本文を区切る。「panel history-panel」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <section class="panel history-panel">
+                {# 関連する表示をまとめ、配置や更新の単位にする。「panel-heading」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <div class="panel-heading">
+                    {# 内容のまとまりの見出し。 #}
+                    <h2>取引履歴</h2>
+                    {# 行内の文字や値を装飾・更新するための範囲。「trade-count」はCSSの装飾やJavaScriptから参照する目印。 #}
+                    <span id="trade-count" class="muted">0件</span>
+                {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </div>
+                {# 関連する表示をまとめ、配置や更新の単位にする。「table-scroll」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <div class="table-scroll">
+                    {# 一覧を行と列の表で表示する。 #}
+                    <table>
+                        {# 表の列見出し部分。 #}
+                        <thead>
+                            {# 表の1行。 #}
+                            <tr>
+                                {# 表の項目名を示すマス。 #}
+                                <th>経過</th>
+                                {# 表の項目名を示すマス。 #}
+                                <th>銘柄</th>
+                                {# 表の項目名を示すマス。 #}
+                                <th>売買</th>
+                                {# 表の項目名を示すマス。 #}
+                                <th>金額</th>
+                                {# 表の項目名を示すマス。 #}
+                                <th>数量</th>
+                            {# 「tr」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                            </tr>
+                        {# 「thead」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                        </thead>
+                        {# PortfolioWidgetがAPIに含まれる直近20件の履歴を行として入れる。 #}
+                        <tbody id="history">
+                            {# 表の1行。 #}
+                            <tr>
+                                {# 表の値を表示するマス。「empty-cell」はCSSの装飾やJavaScriptから参照する目印。 #}
+                                <td colspan="5" class="empty-cell">まだ取引していません。</td>
+                            {# 「tr」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                            </tr>
+                        {# 「tbody」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                        </tbody>
+                    {# 「table」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                    </table>
+                {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </div>
+                {# 説明や案内の文章。「field-help」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <p class="field-help">直近20件。金額の単位はHEWCoinです。</p>
+            {# 「section」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+            </section>
+        {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </div>
+    {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+    </div>
+    {# 共通の確認ダイアログを配置する。注文部品がこの中のボタンと表示欄を操作する。 #}
+    {% include 'components/order_confirmation.html' %}
+{# 共通レイアウトへ差し込む部分の定義をここで終える。 #}
+{% endblock %}

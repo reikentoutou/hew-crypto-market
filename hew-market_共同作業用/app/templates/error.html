@@ -1,0 +1,24 @@
+{# 操作が拒否された場合の案内画面。共通の例外処理などからmessageを受け取る。案内と戻り先だけを表示し、ここでデータは変更しない。 #}
+{% extends 'base.html' %}
+{# 共通レイアウトに差し込む、この画面の本文を定義する。 #}
+{% block content %}
+    {# ひとまとまりの本文を区切る。「panel login-panel」はCSSの装飾やJavaScriptから参照する目印。 #}
+    <section class="panel login-panel">
+        {# 説明や案内の文章。「eyebrow」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <p class="eyebrow">REQUEST CHECK</p>
+        {# 画面全体の見出し。 #}
+        <h1>操作を確認してください</h1>
+        {# Pythonから渡された案内を表示する。Jinjaの通常のエスケープを使い、HTMLとして直接挿入しない。 #}
+        <p class="lead">{{ message }}</p>
+        {# 関連する表示をまとめ、配置や更新の単位にする。「actions」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <div class="actions">
+            {# 別のURLへ移動するリンク。「button button-primary」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <a class="button button-primary" href="{{ url_for('pages.register') }}">参加画面へ</a>
+            {# 別のURLへ移動するリンク。「button button-secondary」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <a class="button button-secondary" href="{{ url_for('admin.dashboard') }}">運営画面へ</a>
+        {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </div>
+    {# 「section」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+    </section>
+{# 共通レイアウトへ差し込む部分の定義をここで終える。 #}
+{% endblock %}

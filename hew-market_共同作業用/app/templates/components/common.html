@@ -1,0 +1,39 @@
+{# 複数画面で再利用するJinjaの部品集。各テンプレートが必要なmacroをimportして呼ぶ。フォームのトークン、コイン印、空表示、運営メニューをそろえる。 #}
+{# 通常のPOSTフォームに埋め込むトークン部品。送信時に共通のbefore_requestで照合される。 #}
+{% macro csrf() %}
+    {# 入力値を受け取る。種類はhidden、送信項目名は「csrf_token」。 #}
+    <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}">
+{# 再利用する共通部品の定義をここで終える。 #}
+{% endmacro %}
+{# 銘柄の先頭文字と色クラスでコイン印を作る。装飾なので読み上げ対象から外す。 #}
+{% macro coin_mark(symbol) %}
+    {# 行内の文字や値を装飾・更新するための範囲。「coin-mark coin-{{ symbol|lower }}」はCSSの装飾やJavaScriptから参照する目印。 #}
+    <span class="coin-mark coin-{{ symbol|lower }}" aria-hidden="true">{{ symbol[0] }}</span>
+{# 再利用する共通部品の定義をここで終える。 #}
+{% endmacro %}
+{# データがない場合の見出しと補足文を同じ見た目で出力する。 #}
+{% macro empty_state(title, message) %}
+    {# 関連する表示をまとめ、配置や更新の単位にする。「empty-state」はCSSの装飾やJavaScriptから参照する目印。 #}
+    <div class="empty-state">
+        {# 重要な値や文字を強調する。 #}
+        <strong>{{ title }}</strong>
+        {# 説明や案内の文章。 #}
+        <p>{{ message }}</p>
+    {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+    </div>
+{# 再利用する共通部品の定義をここで終える。 #}
+{% endmacro %}
+{# 運営の3画面のリンクを作る。引数activeと一致する項目を現在地として示す。 #}
+{% macro admin_nav(active) %}
+    {# 画面移動用のリンクをまとめる。「admin-nav」はCSSの装飾やJavaScriptから参照する目印。 #}
+    <nav class="admin-nav" aria-label="運営メニュー">
+        {# 別のURLへ移動するリンク。 #}
+        <a href="{{ url_for('admin.dashboard') }}" {% if active=='dashboard' %}aria-current="page"{% endif %}>市場管理</a>
+        {# 別のURLへ移動するリンク。 #}
+        <a href="{{ url_for('admin.rounds') }}" {% if active=='rounds' %}aria-current="page"{% endif %}>価格データ</a>
+        {# 別のURLへ移動するリンク。 #}
+        <a href="{{ url_for('admin.results') }}" {% if active=='results' %}aria-current="page"{% endif %}>確定結果</a>
+    {# 「nav」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+    </nav>
+{# 再利用する共通部品の定義をここで終える。 #}
+{% endmacro %}

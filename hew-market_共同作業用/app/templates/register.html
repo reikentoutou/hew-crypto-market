@@ -1,0 +1,216 @@
+{# 参加登録画面。routes/pages.pyから現在のroundと前回のold_entryを受け取る。受付中だけニックネームを送信でき、登録後は待機画面へ進む。 #}
+{% extends 'base.html' %}
+{# 別テンプレートで定義した共通部品を、この画面から使えるようにする。 #}
+{% from 'components/common.html' import csrf, coin_mark %}
+{# bodyの画面名を設定する。JavaScriptはこの名前で起動する処理を選ぶ。 #}
+{% block page %}register{% endblock %}
+{# 共通レイアウトに差し込む、この画面の本文を定義する。 #}
+{% block content %}
+    {# 関連する表示をまとめ、配置や更新の単位にする。「welcome-layout」はCSSの装飾やJavaScriptから参照する目印。 #}
+    <div class="welcome-layout">
+        {# ひとまとまりの本文を区切る。「welcome-copy」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <section class="welcome-copy">
+            {# 説明や案内の文章。「eyebrow」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <p class="eyebrow">はじめての、模擬投資。</p>
+            {# 画面全体の見出し。 #}
+            <h1>
+                {# 画面に表示する本文またはラベル。ここでの文字は処理名ではなく表示内容。 #}
+                その値動きに、
+                {# ここで表示を改行する。 #}
+                <br>
+                {# 画面に表示する本文またはラベル。ここでの文字は処理名ではなく表示内容。 #}
+                どう動く？
+            {# 「h1」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+            </h1>
+            {# 説明や案内の文章。「lead」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <p class="lead">
+                {# 画面に表示する本文またはラベル。ここでの文字は処理名ではなく表示内容。 #}
+                1,000 HEWCoinを使って、3分間の売買に挑戦。
+                {# ここで表示を改行する。 #}
+                <br>
+                {# 画面に表示する本文またはラベル。ここでの文字は処理名ではなく表示内容。 #}
+                買う・持つ・売る。その判断が、結果を変える。
+            {# 「p」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+            </p>
+            {# 関連する表示をまとめ、配置や更新の単位にする。「facts」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <div class="facts">
+                {# 関連する表示をまとめ、配置や更新の単位にする。 #}
+                <div>
+                    {# 重要な値や文字を強調する。 #}
+                    <strong>03:00</strong>
+                    {# 行内の文字や値を装飾・更新するための範囲。 #}
+                    <span>1回の体験時間</span>
+                {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </div>
+                {# 関連する表示をまとめ、配置や更新の単位にする。 #}
+                <div>
+                    {# 重要な値や文字を強調する。 #}
+                    <strong>1,000</strong>
+                    {# 行内の文字や値を装飾・更新するための範囲。 #}
+                    <span>はじめのHEWCoin</span>
+                {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </div>
+                {# 関連する表示をまとめ、配置や更新の単位にする。 #}
+                <div>
+                    {# 重要な値や文字を強調する。 #}
+                    <strong>3 TOKENS</strong>
+                    {# 行内の文字や値を装飾・更新するための範囲。 #}
+                    <span>GAME / CG / WEB</span>
+                {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </div>
+            {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+            </div>
+            {# 関連する表示をまとめ、配置や更新の単位にする。「learning-note」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <div class="learning-note">
+                {# 行内の文字や値を装飾・更新するための範囲。「note-mark」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <span class="note-mark" aria-hidden="true">i</span>
+                {# 説明や案内の文章。 #}
+                <p>本物のお金は使いません。Bitcoinの過去の値動きを、12時間から3分に短縮して体験します。</p>
+            {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+            </div>
+        {# 「section」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </section>
+        {# ひとまとまりの本文を区切る。「panel join-panel」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <section class="panel join-panel">
+            {# 関連する表示をまとめ、配置や更新の単位にする。「panel-heading」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <div class="panel-heading">
+                {# 内容のまとまりの見出し。 #}
+                <h2>体験に参加</h2>
+                {# 行内の文字や値を装飾・更新するための範囲。「badge」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <span class="badge">
+                    {# 待機中かつ受付中のときだけ登録できる。画面だけでなく送信先のPythonでも再確認する。 #}
+                    {% if round and round.status=='waiting' and round.accepting %}
+                        {# 画面に表示する本文またはラベル。ここでの文字は処理名ではなく表示内容。 #}
+                        受付中
+                    {# 直前の条件に当てはまらない場合、または繰り返すデータがない場合の表示。 #}
+                    {% else %}
+                        {# 画面に表示する本文またはラベル。ここでの文字は処理名ではなく表示内容。 #}
+                        受付待ち
+                    {# 条件による表示の切り替えをここで終える。 #}
+                    {% endif %}
+                {# 「span」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </span>
+            {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+            </div>
+            {# 待機中かつ受付中のときだけ登録できる。画面だけでなく送信先のPythonでも再確認する。 #}
+            {% if round and round.status=='waiting' and round.accepting %}
+                {# 説明や案内の文章。「muted」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <p class="muted">第{{ round.number }}ラウンド / スタッフの合図で一斉開始</p>
+                {# ニックネームをpages.joinへ送る。参加記録を作った後は同じブラウザーのセッションにひも付く。 #}
+                <form action="{{ url_for('pages.join') }}" method="post">
+                    {# フォームが正しい画面から送られたかを確認する隠し値を出力する。 #}
+                    {{ csrf() }}
+                    {# 対応する入力欄の名前や選択肢を示す。 #}
+                    <label for="nickname">ニックネーム</label>
+                    {# 入力値を受け取る。「nickname」はCSSの装飾やJavaScriptから参照する目印。種類はtext、送信項目名は「nickname」。 #}
+                    <input id="nickname" name="nickname" required minlength="1" maxlength="20" autocomplete="nickname" placeholder="例：はる">
+                    {# 説明や案内の文章。「field-help」はCSSの装飾やJavaScriptから参照する目印。 #}
+                    <p class="field-help">1〜20文字。ランキングに表示されます。</p>
+                    {# クリックやキーボードで実行する操作。「button button-primary full-width」はCSSの装飾やJavaScriptから参照する目印。typeがsubmitならフォーム送信、buttonならJavaScriptなどの操作に使う。 #}
+                    <button class="button button-primary full-width" type="submit">登録して待機する</button>
+                {# 「form」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </form>
+                {# 説明や案内の文章。「source-label」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <p class="source-label">{{ round.source.label }}</p>
+            {# 直前の条件に当てはまらない場合、または繰り返すデータがない場合の表示。 #}
+            {% else %}
+                {# 関連する表示をまとめ、配置や更新の単位にする。「empty-state」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <div class="empty-state">
+                    {# 重要な値や文字を強調する。 #}
+                    <strong>
+                        {# 待機中かつ受付中のときだけ登録できる。画面だけでなく送信先のPythonでも再確認する。 #}
+                        {% if round and round.status=='active' %}
+                            {# 画面に表示する本文またはラベル。ここでの文字は処理名ではなく表示内容。 #}
+                            ただいま体験中です
+                        {# 直前の条件に当てはまらない場合、または繰り返すデータがない場合の表示。 #}
+                        {% else %}
+                            {# 画面に表示する本文またはラベル。ここでの文字は処理名ではなく表示内容。 #}
+                            次の受付までお待ちください
+                        {# 条件による表示の切り替えをここで終える。 #}
+                        {% endif %}
+                    {# 「strong」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                    </strong>
+                    {# 説明や案内の文章。 #}
+                    <p>次のラウンドはスタッフがご案内します。途中からの参加はできません。</p>
+                {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </div>
+                {# クリックやキーボードで実行する操作。「button button-secondary full-width」はCSSの装飾やJavaScriptから参照する目印。typeがsubmitならフォーム送信、buttonならJavaScriptなどの操作に使う。 #}
+                <button type="button" class="button button-secondary full-width" data-reload>受付状況を確認</button>
+            {# 条件による表示の切り替えをここで終える。 #}
+            {% endif %}
+            {# 前回の参加記録がある場合に、確定結果への戻り先を表示する。 #}
+            {% if old_entry %}
+                {# 別のURLへ移動するリンク。「sub-link」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <a class="sub-link" href="{{ url_for('pages.result') }}">前回の結果を振り返る</a>
+            {# 条件による表示の切り替えをここで終える。 #}
+            {% endif %}
+        {# 「section」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </section>
+    {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+    </div>
+    {# ひとまとまりの本文を区切る。「panel」はCSSの装飾やJavaScriptから参照する目印。 #}
+    <section class="panel">
+        {# 関連する表示をまとめ、配置や更新の単位にする。「panel-heading」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <div class="panel-heading">
+            {# 内容のまとまりの見出し。 #}
+            <h2>体験する3つのコイン</h2>
+            {# 行内の文字や値を装飾・更新するための範囲。「muted」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <span class="muted">すべて10 HEWCoinから開始</span>
+        {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </div>
+        {# 関連する表示をまとめ、配置や更新の単位にする。「token-intro-grid」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <div class="token-intro-grid">
+            {# 3コインの紹介だけを表示する。価格の有利・不利を固定する設定ではない。 #}
+            {% for symbol, description in [('GAME','ゲームの世界をテーマにした模擬資産'),('CG','ビジュアル表現をテーマにした模擬資産'),('WEB','Web技術をテーマにした模擬資産')] %}
+                {# 関連する表示をまとめ、配置や更新の単位にする。「token-intro」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <div class="token-intro">
+                    {# 共通部品から銘柄の文字と識別色のコイン印を表示する。 #}
+                    {{ coin_mark(symbol) }}
+                    {# 関連する表示をまとめ、配置や更新の単位にする。 #}
+                    <div>
+                        {# 補足項目の見出し。 #}
+                        <h3>{{ symbol }}</h3>
+                        {# 説明や案内の文章。 #}
+                        <p>{{ description }}</p>
+                    {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                    </div>
+                {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </div>
+            {# 1件ずつ繰り返す表示の範囲をここで終える。 #}
+            {% endfor %}
+        {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </div>
+        {# 説明や案内の文章。「field-help」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <p class="field-help">コイン名は展示用の設定です。それぞれ別のBitcoinの過去期間を使い、値動きの傾向は固定しません。</p>
+    {# 「section」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+    </section>
+    {# 関連する表示をまとめ、配置や更新の単位にする。「help-grid」はCSSの装飾やJavaScriptから参照する目印。 #}
+    <div class="help-grid">
+        {# ひとまとまりの本文を区切る。 #}
+        <section>
+            {# 補足項目の見出し。 #}
+            <h3>同じ条件でスタート</h3>
+            {# 説明や案内の文章。 #}
+            <p>同じ回の参加者は、同じ資金と値動きで体験します。</p>
+        {# 「section」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </section>
+        {# ひとまとまりの本文を区切る。 #}
+        <section>
+            {# 補足項目の見出し。 #}
+            <h3>金額を選んで取引</h3>
+            {# 説明や案内の文章。 #}
+            <p>100・300・500 HEWCoinから選択。手数料はありません。</p>
+        {# 「section」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </section>
+        {# ひとまとまりの本文を区切る。 #}
+        <section>
+            {# 補足項目の見出し。 #}
+            <h3>最後は自動で集計</h3>
+            {# 説明や案内の文章。 #}
+            <p>売っていないコインも終了価格で評価。値動きと判断を振り返ります。</p>
+        {# 「section」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </section>
+    {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+    </div>
+{# 共通レイアウトへ差し込む部分の定義をここで終える。 #}
+{% endblock %}

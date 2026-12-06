@@ -1,0 +1,40 @@
+{# 運営ログイン画面。routes/admin.pyから設定済みかを示すconfiguredを受け取る。パスワードが未設定ならフォームを表示せず設定方法を案内する。 #}
+{% extends 'base.html' %}
+{# 別テンプレートで定義した共通部品を、この画面から使えるようにする。 #}
+{% from 'components/common.html' import csrf %}
+{# 共通レイアウトに差し込む、この画面の本文を定義する。 #}
+{% block content %}
+    {# ひとまとまりの本文を区切る。「panel login-panel」はCSSの装飾やJavaScriptから参照する目印。 #}
+    <section class="panel login-panel">
+        {# 説明や案内の文章。「eyebrow」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <p class="eyebrow">STAFF ACCESS</p>
+        {# 画面全体の見出し。 #}
+        <h1>運営ログイン</h1>
+        {# 説明や案内の文章。「muted」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <p class="muted">受付・ラウンド・確定結果を管理します。</p>
+        {# 環境変数の運営パスワードが設定されているかで表示を分ける。DB接続の有無を調べる条件ではない。 #}
+        {% if configured %}
+            {# 入力したパスワードを運営ログインの処理へ送る。正しい場合に運営セッションが作られる。 #}
+            <form method="post">
+                {# フォーム送信元を確認するための隠しトークンを出力する。 #}
+                {{ csrf() }}
+                {# 対応する入力欄の名前や選択肢を示す。 #}
+                <label for="password">運営パスワード</label>
+                {# 入力値を受け取る。「password」はCSSの装飾やJavaScriptから参照する目印。種類はpassword、送信項目名は「password」。 #}
+                <input id="password" type="password" name="password" required autocomplete="current-password">
+                {# クリックやキーボードで実行する操作。「button button-primary full-width」はCSSの装飾やJavaScriptから参照する目印。typeがsubmitならフォーム送信、buttonならJavaScriptなどの操作に使う。 #}
+                <button class="button button-primary full-width" type="submit">ログイン</button>
+            {# 「form」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+            </form>
+        {# 直前の条件に当てはまらない場合、または繰り返すデータがない場合の表示。 #}
+        {% else %}
+            {# 説明や案内の文章。「alert」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <p class="alert">.envにHEW_ADMIN_PASSWORDを設定して、サーバーを再起動してください。</p>
+            {# 説明や案内の文章。「field-help」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <p class="field-help">設定方法はREADME.mdにあります。固定の初期パスワードはありません。</p>
+        {# 条件による表示の切り替えをここで終える。 #}
+        {% endif %}
+    {# 「section」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+    </section>
+{# 共通レイアウトへ差し込む部分の定義をここで終える。 #}
+{% endblock %}

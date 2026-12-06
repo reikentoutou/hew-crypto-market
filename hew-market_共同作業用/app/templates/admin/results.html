@@ -1,0 +1,86 @@
+{# 運営専用の確定結果一覧。確定済みentriesとラウンドIDをキーとするroundsを使う。CSVは専用URLで生成し、画面内では保存内容を変更しない。 #}
+{% extends 'base.html' %}
+{# 別テンプレートで定義した共通部品を、この画面から使えるようにする。 #}
+{% from 'components/common.html' import admin_nav %}
+{# 共通レイアウトに差し込む、この画面の本文を定義する。 #}
+{% block content %}
+    {# 関連する表示をまとめ、配置や更新の単位にする。「page-heading」はCSSの装飾やJavaScriptから参照する目印。 #}
+    <div class="page-heading">
+        {# 関連する表示をまとめ、配置や更新の単位にする。 #}
+        <div>
+            {# 説明や案内の文章。「eyebrow」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <p class="eyebrow">RESULTS</p>
+            {# 画面全体の見出し。 #}
+            <h1>確定結果</h1>
+        {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </div>
+        {# 確定済みの全体験をCSVで取得する。CSV用の値の整形はroutes/admin.pyで行う。 #}
+        <a class="button button-secondary" href="{{ url_for('admin.export_results') }}">CSVをダウンロード</a>
+    {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+    </div>
+    {# 運営用の画面リンクを表示し、現在の項目を示す。 #}
+    {{ admin_nav('results') }}
+    {# ひとまとまりの本文を区切る。「panel」はCSSの装飾やJavaScriptから参照する目印。 #}
+    <section class="panel">
+        {# 関連する表示をまとめ、配置や更新の単位にする。「table-scroll」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <div class="table-scroll">
+            {# 一覧を行と列の表で表示する。 #}
+            <table>
+                {# 表の列見出し部分。 #}
+                <thead>
+                    {# 表の1行。 #}
+                    <tr>
+                        {# 表の項目名を示すマス。 #}
+                        <th>回</th>
+                        {# 表の項目名を示すマス。 #}
+                        <th>ニックネーム</th>
+                        {# 表の項目名を示すマス。 #}
+                        <th>価格データ</th>
+                        {# 表の項目名を示すマス。 #}
+                        <th>総資産</th>
+                        {# 表の項目名を示すマス。 #}
+                        <th>損益</th>
+                    {# 「tr」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                    </tr>
+                {# 「thead」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </thead>
+                {# 表のデータ部分。 #}
+                <tbody>
+                    {# 確定結果だけを一覧にする。ラウンド情報はentry.round_idをキーに取得する。 #}
+                    {% for entry in entries %}
+                        {# 表の1行。 #}
+                        <tr>
+                            {# 表の値を表示するマス。 #}
+                            <td>{{ rounds[entry.round_id].number }}</td>
+                            {# 表の項目名を示すマス。 #}
+                            <th>{{ entry.nickname }}</th>
+                            {# 表の値を表示するマス。 #}
+                            <td>{{ '過去データ' if rounds[entry.round_id].source.kind=='historical' else 'サンプル' }}</td>
+                            {# 表の値を表示するマス。 #}
+                            <td>{{ entry.result.total|coin }}</td>
+                            {# 表の値を表示するマス。 #}
+                            <td>{{ entry.result.profit|coin }}</td>
+                        {# 「tr」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                        </tr>
+                    {# 直前の条件に当てはまらない場合、または繰り返すデータがない場合の表示。 #}
+                    {% else %}
+                        {# 表の1行。 #}
+                        <tr>
+                            {# 表の値を表示するマス。「empty-cell」はCSSの装飾やJavaScriptから参照する目印。 #}
+                            <td colspan="5" class="empty-cell">確定した結果はありません。</td>
+                        {# 「tr」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                        </tr>
+                    {# 1件ずつ繰り返す表示の範囲をここで終える。 #}
+                    {% endfor %}
+                {# 「tbody」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </tbody>
+            {# 「table」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+            </table>
+        {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </div>
+    {# 「section」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+    </section>
+    {# 説明や案内の文章。「field-help」はCSSの装飾やJavaScriptから参照する目印。 #}
+    <p class="field-help">CSVは確定済みの全体験を出力します。集計前にラウンドと価格データ種別を確認してください。</p>
+{# 共通レイアウトへ差し込む部分の定義をここで終える。 #}
+{% endblock %}

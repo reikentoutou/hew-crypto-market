@@ -1,0 +1,931 @@
+/* 画面の骨組み。共通ヘッダー・本文・フッター、登録・待機・結果・運営画面の配置を定義する。末尾の画面幅条件でスマートフォン向けに並びを変える。 */
+/* 全画面のヘッダー。ロゴと主要リンクを並べる。 */
+.site-header {
+    /* 高さの下限を「76px」にする。 */
+    min-height: 76px;
+    /* 横幅の上限を「1400px」にする。 */
+    max-width: 1400px;
+    /* 外側の余白を「auto」にする。 */
+    margin: auto;
+    /* 内側の余白を「1rem 2rem」にする。 */
+    padding: 1rem 2rem;
+    /* 要素の並べ方・表示方法を「flex」にする。 */
+    display: flex;
+    /* 交差方向の子要素のそろえ方を「center」にする。 */
+    align-items: center;
+    /* 子要素同士の間隔を「3rem」にする。 */
+    gap: 3rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.brand」に一致する要素へ、以下の装飾を適用する。 */
+.brand {
+    /* 要素の並べ方・表示方法を「flex」にする。 */
+    display: flex;
+    /* 交差方向の子要素のそろえ方を「center」にする。 */
+    align-items: center;
+    /* 子要素同士の間隔を「.75rem」にする。 */
+    gap: .75rem;
+    /* 文字の色を「var(--text-primary)」にする。 */
+    color: var(--text-primary);
+    /* 下線などの文字装飾を「none」にする。 */
+    text-decoration: none;
+    /* 文字の大きさを「1.25rem」にする。 */
+    font-size: 1.25rem;
+    /* 文字の太さを「750」にする。 */
+    font-weight: 750;
+    /* 文字同士の間隔を「.015em」にする。 */
+    letter-spacing: .015em;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.brand img」に一致する要素へ、以下の装飾を適用する。 */
+.brand img {
+    /* 要素の並べ方・表示方法を「block」にする。 */
+    display: block;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.brand-sub」に一致する要素へ、以下の装飾を適用する。 */
+.brand-sub {
+    /* 要素の並べ方・表示方法を「block」にする。 */
+    display: block;
+    /* 文字の色を「var(--text-secondary)」にする。 */
+    color: var(--text-secondary);
+    /* 文字の大きさを「.7rem」にする。 */
+    font-size: .7rem;
+    /* 文字の太さを「500」にする。 */
+    font-weight: 500;
+    /* 文字同士の間隔を「.08em」にする。 */
+    letter-spacing: .08em;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* メインメニューと現在地の表示。 */
+.site-nav {
+    /* 要素の並べ方・表示方法を「flex」にする。 */
+    display: flex;
+    /* 交差方向の子要素のそろえ方を「center」にする。 */
+    align-items: center;
+    /* 子要素同士の間隔を「1.5rem」にする。 */
+    gap: 1.5rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.site-nav a」に一致する要素へ、以下の装飾を適用する。 */
+.site-nav a {
+    /* 文字の色を「var(--text-secondary)」にする。 */
+    color: var(--text-secondary);
+    /* 下線などの文字装飾を「none」にする。 */
+    text-decoration: none;
+    /* 文字の大きさを「.9375rem」にする。 */
+    font-size: .9375rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.site-nav a[aria-current], .site-nav a:hover」に一致する要素へ、以下の装飾を適用する。 */
+.site-nav a[aria-current], .site-nav a:hover {
+    /* 文字の色を「var(--text-primary)」にする。 */
+    color: var(--text-primary);
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.version」に一致する要素へ、以下の装飾を適用する。 */
+.version {
+    /* 外側余白の左側を「auto」にする。 */
+    margin-left: auto;
+    /* 文字の色を「var(--text-secondary)」にする。 */
+    color: var(--text-secondary);
+    /* 文字の大きさを「.875rem」にする。 */
+    font-size: .875rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* メモリ保存の開発版であることを示す帯。 */
+.environment-bar {
+    /* 背景を「#182333」にする。 */
+    background: #182333;
+    /* 内側の余白を「.4rem 2rem」にする。 */
+    padding: .4rem 2rem;
+    /* 要素の並べ方・表示方法を「flex」にする。 */
+    display: flex;
+    /* 主方向の子要素の並べ方を「center」にする。 */
+    justify-content: center;
+    /* 子要素同士の間隔を「.75rem」にする。 */
+    gap: .75rem;
+    /* 文字の色を「#b9c8dd」にする。 */
+    color: #b9c8dd;
+    /* 文字の大きさを「.875rem」にする。 */
+    font-size: .875rem;
+    /* 枠線の上下方向を「1px solid var(--border-secondary)」にする。 */
+    border-block: 1px solid var(--border-secondary);
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.environment-bar span」に一致する要素へ、以下の装飾を適用する。 */
+.environment-bar span {
+    /* 文字の太さを「650」にする。 */
+    font-weight: 650;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.environment-bar p」に一致する要素へ、以下の装飾を適用する。 */
+.environment-bar p {
+    /* 外側の余白を「0」にする。 */
+    margin: 0;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 本文の最大幅と左右余白をそろえる。 */
+.app-main {
+    /* 横幅の上限を「1400px」にする。 */
+    max-width: 1400px;
+    /* 外側の余白を「auto」にする。 */
+    margin: auto;
+    /* 内側の余白を「2rem」にする。 */
+    padding: 2rem;
+    /* 高さの下限を「72vh」にする。 */
+    min-height: 72vh;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 共通の説明と運営画面へのリンク。 */
+.site-footer {
+    /* 横幅の上限を「1400px」にする。 */
+    max-width: 1400px;
+    /* 外側の余白を「auto」にする。 */
+    margin: auto;
+    /* 内側の余白を「1.5rem 2rem」にする。 */
+    padding: 1.5rem 2rem;
+    /* 枠線の上側を「1px solid var(--border-secondary)」にする。 */
+    border-top: 1px solid var(--border-secondary);
+    /* 要素の並べ方・表示方法を「flex」にする。 */
+    display: flex;
+    /* 子要素同士の間隔を「1.5rem」にする。 */
+    gap: 1.5rem;
+    /* 文字の色を「var(--text-secondary)」にする。 */
+    color: var(--text-secondary);
+    /* 文字の大きさを「.875rem」にする。 */
+    font-size: .875rem;
+    /* 横幅不足時の折り返しを「wrap」にする。 */
+    flex-wrap: wrap;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.site-footer p」に一致する要素へ、以下の装飾を適用する。 */
+.site-footer p {
+    /* 外側の余白を「0 auto 0 0」にする。 */
+    margin: 0 auto 0 0;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.site-footer a」に一致する要素へ、以下の装飾を適用する。 */
+.site-footer a {
+    /* 文字の色を「var(--text-secondary)」にする。 */
+    color: var(--text-secondary);
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* キーボード利用時に本文へ直接移動できるリンク。フォーカス時に見せる。 */
+.skip-link {
+    /* 配置位置の基準を「absolute」にする。 */
+    position: absolute;
+    /* 左端からの距離を「1rem」にする。 */
+    left: 1rem;
+    /* 上端からの距離を「-4rem」にする。 */
+    top: -4rem;
+    /* 重なりの順序を「50」にする。 */
+    z-index: 50;
+    /* 背景を「var(--bg-tertiary)」にする。 */
+    background: var(--bg-tertiary);
+    /* 内側の余白を「.75rem」にする。 */
+    padding: .75rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.skip-link:focus」に一致する要素へ、以下の装飾を適用する。 */
+.skip-link:focus {
+    /* 上端からの距離を「1rem」にする。 */
+    top: 1rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.page-heading」に一致する要素へ、以下の装飾を適用する。 */
+.page-heading {
+    /* 要素の並べ方・表示方法を「flex」にする。 */
+    display: flex;
+    /* 主方向の子要素の並べ方を「space-between」にする。 */
+    justify-content: space-between;
+    /* 交差方向の子要素のそろえ方を「center」にする。 */
+    align-items: center;
+    /* 子要素同士の間隔を「1rem」にする。 */
+    gap: 1rem;
+    /* 外側余白の下側を「1.5rem」にする。 */
+    margin-bottom: 1.5rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.page-heading h1」に一致する要素へ、以下の装飾を適用する。 */
+.page-heading h1 {
+    /* 外側余白の下側を「0」にする。 */
+    margin-bottom: 0;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 登録画面の紹介文と参加フォームを並べる。 */
+.welcome-layout {
+    /* 要素の並べ方・表示方法を「grid」にする。 */
+    display: grid;
+    /* グリッドの列数と各列の幅を「1.3fr 1fr」にする。 */
+    grid-template-columns: 1.3fr 1fr;
+    /* 子要素同士の間隔を「4rem」にする。 */
+    gap: 4rem;
+    /* 交差方向の子要素のそろえ方を「center」にする。 */
+    align-items: center;
+    /* 内側の余白を「2rem 0 3rem」にする。 */
+    padding: 2rem 0 3rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.welcome-copy h1」に一致する要素へ、以下の装飾を適用する。 */
+.welcome-copy h1 {
+    /* 文字の大きさを「clamp(2.5rem, 5vw, 4rem)」にする。 */
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    /* 文字同士の間隔を「-.04em」にする。 */
+    letter-spacing: -.04em;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 体験時間・初期資金・コイン数の要点を並べる。 */
+.facts {
+    /* 要素の並べ方・表示方法を「flex」にする。 */
+    display: flex;
+    /* 主方向の子要素の並べ方を「flex-start」にする。 */
+    justify-content: flex-start;
+    /* 子要素同士の間隔を「2.3rem」にする。 */
+    gap: 2.3rem;
+    /* 外側の余白を「2rem 0」にする。 */
+    margin: 2rem 0;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.facts strong」に一致する要素へ、以下の装飾を適用する。 */
+.facts strong {
+    /* 要素の並べ方・表示方法を「block」にする。 */
+    display: block;
+    /* 文字の大きさを「1.5rem」にする。 */
+    font-size: 1.5rem;
+    /* 文字同士の間隔を「-.02em」にする。 */
+    letter-spacing: -.02em;
+    /* 数字の表示形式を「tabular-nums」にする。 */
+    font-variant-numeric: tabular-nums;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.facts span」に一致する要素へ、以下の装飾を適用する。 */
+.facts span {
+    /* 文字の色を「var(--text-secondary)」にする。 */
+    color: var(--text-secondary);
+    /* 文字の大きさを「.875rem」にする。 */
+    font-size: .875rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.join-panel」に一致する要素へ、以下の装飾を適用する。 */
+.join-panel {
+    /* 内側の余白を「2rem」にする。 */
+    padding: 2rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.join-panel form .button」に一致する要素へ、以下の装飾を適用する。 */
+.join-panel form .button {
+    /* 外側余白の上側を「1.5rem」にする。 */
+    margin-top: 1.5rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.sub-link」に一致する要素へ、以下の装飾を適用する。 */
+.sub-link {
+    /* 要素の並べ方・表示方法を「block」にする。 */
+    display: block;
+    /* 外側余白の上側を「1rem」にする。 */
+    margin-top: 1rem;
+    /* 文字の横方向のそろえ方を「center」にする。 */
+    text-align: center;
+    /* 文字の大きさを「.9375rem」にする。 */
+    font-size: .9375rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 3コインの紹介カードを並べる。 */
+.token-intro-grid {
+    /* 要素の並べ方・表示方法を「grid」にする。 */
+    display: grid;
+    /* グリッドの列数と各列の幅を「repeat(3, 1fr)」にする。 */
+    grid-template-columns: repeat(3, 1fr);
+    /* 子要素同士の間隔を「1rem」にする。 */
+    gap: 1rem;
+    /* 外側余白の上下方向を「1.5rem」にする。 */
+    margin-block: 1.5rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.token-intro」に一致する要素へ、以下の装飾を適用する。 */
+.token-intro {
+    /* 要素の並べ方・表示方法を「flex」にする。 */
+    display: flex;
+    /* 子要素同士の間隔を「.8rem」にする。 */
+    gap: .8rem;
+    /* 交差方向の子要素のそろえ方を「center」にする。 */
+    align-items: center;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.token-intro h3」に一致する要素へ、以下の装飾を適用する。 */
+.token-intro h3 {
+    /* 外側余白の下側を「.2rem」にする。 */
+    margin-bottom: .2rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.token-intro p」に一致する要素へ、以下の装飾を適用する。 */
+.token-intro p {
+    /* 外側の余白を「0」にする。 */
+    margin: 0;
+    /* 文字の色を「var(--text-secondary)」にする。 */
+    color: var(--text-secondary);
+    /* 文字の大きさを「.875rem」にする。 */
+    font-size: .875rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 体験の流れや結果の説明を等幅で並べる。 */
+.help-grid {
+    /* 要素の並べ方・表示方法を「grid」にする。 */
+    display: grid;
+    /* グリッドの列数と各列の幅を「repeat(3, 1fr)」にする。 */
+    grid-template-columns: repeat(3, 1fr);
+    /* 子要素同士の間隔を「2rem」にする。 */
+    gap: 2rem;
+    /* 外側の余白を「2rem 0」にする。 */
+    margin: 2rem 0;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.help-grid p」に一致する要素へ、以下の装飾を適用する。 */
+.help-grid p {
+    /* 文字の色を「var(--text-secondary)」にする。 */
+    color: var(--text-secondary);
+    /* 文字の大きさを「.9375rem」にする。 */
+    font-size: .9375rem;
+    /* 外側余白の下側を「0」にする。 */
+    margin-bottom: 0;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 待機画面と運営画面の本文・補足欄の配置。 */
+.waiting-layout, .admin-layout {
+    /* 要素の並べ方・表示方法を「grid」にする。 */
+    display: grid;
+    /* グリッドの列数と各列の幅を「1.6fr 1fr」にする。 */
+    grid-template-columns: 1.6fr 1fr;
+    /* 子要素同士の間隔を「1.5rem」にする。 */
+    gap: 1.5rem;
+    /* 外側余白の下側を「1.5rem」にする。 */
+    margin-bottom: 1.5rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.waiting-panel」に一致する要素へ、以下の装飾を適用する。 */
+.waiting-panel {
+    /* 文字の横方向のそろえ方を「center」にする。 */
+    text-align: center;
+    /* 内側の余白を「2.5rem」にする。 */
+    padding: 2.5rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.waiting-symbol」に一致する要素へ、以下の装飾を適用する。 */
+.waiting-symbol {
+    /* 外側の余白を「1.5rem auto」にする。 */
+    margin: 1.5rem auto;
+    /* 要素の並べ方・表示方法を「grid」にする。 */
+    display: grid;
+    /* グリッド内の縦横のそろえ方を「center」にする。 */
+    place-items: center;
+    /* 横幅を「64px」にする。 */
+    width: 64px;
+    /* 高さを「64px」にする。 */
+    height: 64px;
+    /* 角丸の大きさを「20px」にする。 */
+    border-radius: 20px;
+    /* 背景を「#a4a4ff18」にする。 */
+    background: #a4a4ff18;
+    /* 文字の色を「var(--color-primary)」にする。 */
+    color: var(--color-primary);
+    /* 文字の大きさを「2rem」にする。 */
+    font-size: 2rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.waiting-funds」に一致する要素へ、以下の装飾を適用する。 */
+.waiting-funds {
+    /* 内側の余白を「1.3rem」にする。 */
+    padding: 1.3rem;
+    /* 枠線の上下方向を「1px solid var(--border-secondary)」にする。 */
+    border-block: 1px solid var(--border-secondary);
+    /* 外側余白の上下方向を「1.5rem」にする。 */
+    margin-block: 1.5rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.waiting-funds span」に一致する要素へ、以下の装飾を適用する。 */
+.waiting-funds span {
+    /* 要素の並べ方・表示方法を「block」にする。 */
+    display: block;
+    /* 文字の色を「var(--text-secondary)」にする。 */
+    color: var(--text-secondary);
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.waiting-funds strong」に一致する要素へ、以下の装飾を適用する。 */
+.waiting-funds strong {
+    /* 文字の大きさを「2rem」にする。 */
+    font-size: 2rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.waiting-funds small」に一致する要素へ、以下の装飾を適用する。 */
+.waiting-funds small {
+    /* 文字の大きさを「1rem」にする。 */
+    font-size: 1rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.connection-label」に一致する要素へ、以下の装飾を適用する。 */
+.connection-label {
+    /* 文字の色を「var(--color-buy)」にする。 */
+    color: var(--color-buy);
+    /* 文字の大きさを「.875rem」にする。 */
+    font-size: .875rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 結果の総資産とチャートを並べる。 */
+.result-layout {
+    /* 要素の並べ方・表示方法を「grid」にする。 */
+    display: grid;
+    /* グリッドの列数と各列の幅を「1fr 1fr」にする。 */
+    grid-template-columns: 1fr 1fr;
+    /* 子要素同士の間隔を「1.5rem」にする。 */
+    gap: 1.5rem;
+    /* 外側余白の上下方向を「1.5rem」にする。 */
+    margin-block: 1.5rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.result-number」に一致する要素へ、以下の装飾を適用する。 */
+.result-number {
+    /* 文字の大きさを「clamp(2rem, 4vw, 3rem)」にする。 */
+    font-size: clamp(2rem, 4vw, 3rem);
+    /* 文字同士の間隔を「-.035em」にする。 */
+    letter-spacing: -.035em;
+    /* 数字の表示形式を「tabular-nums」にする。 */
+    font-variant-numeric: tabular-nums;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.result-number small」に一致する要素へ、以下の装飾を適用する。 */
+.result-number small {
+    /* 文字の色を「var(--text-secondary)」にする。 */
+    color: var(--text-secondary);
+    /* 文字の大きさを「.9375rem」にする。 */
+    font-size: .9375rem;
+    /* 文字同士の間隔を「0」にする。 */
+    letter-spacing: 0;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.result-change」に一致する要素へ、以下の装飾を適用する。 */
+.result-change {
+    /* 外側余白の上側を「.75rem」にする。 */
+    margin-top: .75rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 結果画面のcanvasの表示領域。実際の線はJavaScriptで描く。 */
+.result-chart {
+    /* 配置位置の基準を「relative」にする。 */
+    position: relative;
+    /* 高さを「250px」にする。 */
+    height: 250px;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.result-chart canvas」に一致する要素へ、以下の装飾を適用する。 */
+.result-chart canvas {
+    /* 横幅を「100%」にする。 */
+    width: 100%;
+    /* 高さを「100%」にする。 */
+    height: 100%;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.chart-legend」に一致する要素へ、以下の装飾を適用する。 */
+.chart-legend {
+    /* 要素の並べ方・表示方法を「flex」にする。 */
+    display: flex;
+    /* 主方向の子要素の並べ方を「center」にする。 */
+    justify-content: center;
+    /* 子要素同士の間隔を「1.5rem」にする。 */
+    gap: 1.5rem;
+    /* 文字の大きさを「.875rem」にする。 */
+    font-size: .875rem;
+    /* 外側余白の上側を「1rem」にする。 */
+    margin-top: 1rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.legend-game」に一致する要素へ、以下の装飾を適用する。 */
+.legend-game {
+    /* 文字の色を「var(--color-game)」にする。 */
+    color: var(--color-game);
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.legend-cg」に一致する要素へ、以下の装飾を適用する。 */
+.legend-cg {
+    /* 文字の色を「var(--color-cg)」にする。 */
+    color: var(--color-cg);
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.legend-web」に一致する要素へ、以下の装飾を適用する。 */
+.legend-web {
+    /* 文字の色を「var(--color-web)」にする。 */
+    color: var(--color-web);
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.result-layout + .panel」に一致する要素へ、以下の装飾を適用する。 */
+.result-layout + .panel {
+    /* 外側余白の下側を「1.5rem」にする。 */
+    margin-bottom: 1.5rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* ランキングのラウンド選択フォーム。 */
+.round-filter {
+    /* 要素の並べ方・表示方法を「flex」にする。 */
+    display: flex;
+    /* 交差方向の子要素のそろえ方を「center」にする。 */
+    align-items: center;
+    /* 子要素同士の間隔を「1rem」にする。 */
+    gap: 1rem;
+    /* 外側余白の下側を「1.5rem」にする。 */
+    margin-bottom: 1.5rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.round-filter select」に一致する要素へ、以下の装飾を適用する。 */
+.round-filter select {
+    /* 横幅を「auto」にする。 */
+    width: auto;
+    /* 横幅の下限を「180px」にする。 */
+    min-width: 180px;
+    /* 外側の余白を「0」にする。 */
+    margin: 0;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「body[data-page=ranking] .panel」に一致する要素へ、以下の装飾を適用する。 */
+body[data-page=ranking] .panel {
+    /* 外側余白の下側を「1.5rem」にする。 */
+    margin-bottom: 1.5rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.rank-number」に一致する要素へ、以下の装飾を適用する。 */
+.rank-number {
+    /* 要素の並べ方・表示方法を「inline-grid」にする。 */
+    display: inline-grid;
+    /* グリッド内の縦横のそろえ方を「center」にする。 */
+    place-items: center;
+    /* 横幅の下限を「30px」にする。 */
+    min-width: 30px;
+    /* 高さの下限を「30px」にする。 */
+    min-height: 30px;
+    /* 背景を「var(--bg-tertiary)」にする。 */
+    background: var(--bg-tertiary);
+    /* 角丸の大きさを「var(--radius-sm)」にする。 */
+    border-radius: var(--radius-sm);
+    /* 文字の太さを「700」にする。 */
+    font-weight: 700;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 運営ログインフォームを読みやすい幅に抑える。 */
+.login-panel {
+    /* 横幅の上限を「500px」にする。 */
+    max-width: 500px;
+    /* 外側の余白を「3rem auto」にする。 */
+    margin: 3rem auto;
+    /* 内側の余白を「2rem」にする。 */
+    padding: 2rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.login-panel .button」に一致する要素へ、以下の装飾を適用する。 */
+.login-panel .button {
+    /* 外側余白の上側を「1rem」にする。 */
+    margin-top: 1rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 運営画面内の市場管理・価格データ・確定結果メニュー。 */
+.admin-nav {
+    /* 要素の並べ方・表示方法を「flex」にする。 */
+    display: flex;
+    /* 子要素同士の間隔を「.5rem」にする。 */
+    gap: .5rem;
+    /* 外側余白の下側を「1.5rem」にする。 */
+    margin-bottom: 1.5rem;
+    /* 内側余白の下側を「.8rem」にする。 */
+    padding-bottom: .8rem;
+    /* 枠線の下側を「1px solid var(--border-secondary)」にする。 */
+    border-bottom: 1px solid var(--border-secondary);
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.admin-nav a」に一致する要素へ、以下の装飾を適用する。 */
+.admin-nav a {
+    /* 内側の余白を「.5rem .8rem」にする。 */
+    padding: .5rem .8rem;
+    /* 角丸の大きさを「var(--radius-sm)」にする。 */
+    border-radius: var(--radius-sm);
+    /* 下線などの文字装飾を「none」にする。 */
+    text-decoration: none;
+    /* 文字の色を「var(--text-secondary)」にする。 */
+    color: var(--text-secondary);
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.admin-nav a[aria-current]」に一致する要素へ、以下の装飾を適用する。 */
+.admin-nav a[aria-current] {
+    /* 背景を「var(--bg-tertiary)」にする。 */
+    background: var(--bg-tertiary);
+    /* 文字の色を「var(--text-primary)」にする。 */
+    color: var(--text-primary);
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 運営が参加数・受付状態・取引件数を確認する数値欄。 */
+.admin-metrics {
+    /* 要素の並べ方・表示方法を「grid」にする。 */
+    display: grid;
+    /* グリッドの列数と各列の幅を「repeat(3, 1fr)」にする。 */
+    grid-template-columns: repeat(3, 1fr);
+    /* 子要素同士の間隔を「1rem」にする。 */
+    gap: 1rem;
+    /* 外側の余白を「2rem 0」にする。 */
+    margin: 2rem 0;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.admin-metrics span」に一致する要素へ、以下の装飾を適用する。 */
+.admin-metrics span {
+    /* 要素の並べ方・表示方法を「block」にする。 */
+    display: block;
+    /* 文字の大きさを「.875rem」にする。 */
+    font-size: .875rem;
+    /* 文字の色を「var(--text-secondary)」にする。 */
+    color: var(--text-secondary);
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.admin-metrics strong」に一致する要素へ、以下の装飾を適用する。 */
+.admin-metrics strong {
+    /* 文字の大きさを「1.6rem」にする。 */
+    font-size: 1.6rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.new-round-form」に一致する要素へ、以下の装飾を適用する。 */
+.new-round-form {
+    /* 外側余白の上側を「1.5rem」にする。 */
+    margin-top: 1.5rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* この画面幅以下では列数や余白を調整し、狭い画面でも操作できる配置にする。 */
+@media (max-width: 900px) {
+    /* 登録画面の紹介文と参加フォームを並べる。 */
+    .welcome-layout {
+        /* 子要素同士の間隔を「2rem」にする。 */
+        gap: 2rem;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 体験時間・初期資金・コイン数の要点を並べる。 */
+    .facts {
+        /* 子要素同士の間隔を「1.2rem」にする。 */
+        gap: 1.2rem;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 3コインの紹介カードを並べる。 */
+    .token-intro-grid {
+        /* グリッドの列数と各列の幅を「1fr」にする。 */
+        grid-template-columns: 1fr;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 待機画面と運営画面の本文・補足欄の配置。 */
+    .waiting-layout, .admin-layout {
+        /* グリッドの列数と各列の幅を「1fr」にする。 */
+        grid-template-columns: 1fr;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* この画面幅以下では列数や余白を調整し、狭い画面でも操作できる配置にする。 */
+@media (max-width: 700px) {
+    /* 全画面のヘッダー。ロゴと主要リンクを並べる。 */
+    .site-header {
+        /* 内側の余白を「.8rem 1rem」にする。 */
+        padding: .8rem 1rem;
+        /* 子要素同士の間隔を「1.1rem」にする。 */
+        gap: 1.1rem;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* メインメニューと現在地の表示。 */
+    .site-nav {
+        /* 子要素同士の間隔を「1rem」にする。 */
+        gap: 1rem;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.site-nav a」に一致する要素へ、以下の装飾を適用する。 */
+    .site-nav a {
+        /* 文字の大きさを「.875rem」にする。 */
+        font-size: .875rem;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.brand-sub」に一致する要素へ、以下の装飾を適用する。 */
+    .brand-sub {
+        /* 要素の並べ方・表示方法を「none」にする。 */
+        display: none;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.version」に一致する要素へ、以下の装飾を適用する。 */
+    .version {
+        /* 文字の大きさを「.875rem」にする。 */
+        font-size: .875rem;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* メモリ保存の開発版であることを示す帯。 */
+    .environment-bar {
+        /* 内側の余白を「.5rem 1rem」にする。 */
+        padding: .5rem 1rem;
+        /* 子要素同士の間隔を「.3rem」にする。 */
+        gap: .3rem;
+        /* 要素の並べ方・表示方法を「block」にする。 */
+        display: block;
+        /* 文字の横方向のそろえ方を「center」にする。 */
+        text-align: center;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.environment-bar p」に一致する要素へ、以下の装飾を適用する。 */
+    .environment-bar p {
+        /* 要素の並べ方・表示方法を「inline」にする。 */
+        display: inline;
+        /* 外側余白の左側を「.5rem」にする。 */
+        margin-left: .5rem;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 本文の最大幅と左右余白をそろえる。 */
+    .app-main {
+        /* 内側の余白を「1.5rem 1rem」にする。 */
+        padding: 1.5rem 1rem;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 共通の説明と運営画面へのリンク。 */
+    .site-footer {
+        /* 内側の余白を「1.3rem 1rem」にする。 */
+        padding: 1.3rem 1rem;
+        /* 子要素同士の間隔を「.6rem 1rem」にする。 */
+        gap: .6rem 1rem;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.site-footer p」に一致する要素へ、以下の装飾を適用する。 */
+    .site-footer p {
+        /* 子要素の基準サイズを「100%」にする。 */
+        flex-basis: 100%;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.welcome-layout, .result-layout」に一致する要素へ、以下の装飾を適用する。 */
+    .welcome-layout, .result-layout {
+        /* グリッドの列数と各列の幅を「1fr」にする。 */
+        grid-template-columns: 1fr;
+        /* 子要素同士の間隔を「1.5rem」にする。 */
+        gap: 1.5rem;
+        /* 内側余白の上側を「.5rem」にする。 */
+        padding-top: .5rem;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.welcome-copy h1」に一致する要素へ、以下の装飾を適用する。 */
+    .welcome-copy h1 {
+        /* 文字の大きさを「2.7rem」にする。 */
+        font-size: 2.7rem;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.welcome-copy .lead br」に一致する要素へ、以下の装飾を適用する。 */
+    .welcome-copy .lead br {
+        /* 要素の並べ方・表示方法を「none」にする。 */
+        display: none;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 体験時間・初期資金・コイン数の要点を並べる。 */
+    .facts {
+        /* 主方向の子要素の並べ方を「space-between」にする。 */
+        justify-content: space-between;
+        /* 子要素同士の間隔を「.5rem」にする。 */
+        gap: .5rem;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.facts strong」に一致する要素へ、以下の装飾を適用する。 */
+    .facts strong {
+        /* 文字の大きさを「1.3rem」にする。 */
+        font-size: 1.3rem;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.join-panel, .waiting-panel, .panel」に一致する要素へ、以下の装飾を適用する。 */
+    .join-panel, .waiting-panel, .panel {
+        /* 内側の余白を「1.25rem」にする。 */
+        padding: 1.25rem;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 体験の流れや結果の説明を等幅で並べる。 */
+    .help-grid {
+        /* グリッドの列数と各列の幅を「1fr」にする。 */
+        grid-template-columns: 1fr;
+        /* 子要素同士の間隔を「1.3rem」にする。 */
+        gap: 1.3rem;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.page-heading」に一致する要素へ、以下の装飾を適用する。 */
+    .page-heading {
+        /* 交差方向の子要素のそろえ方を「flex-start」にする。 */
+        align-items: flex-start;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.page-heading .button」に一致する要素へ、以下の装飾を適用する。 */
+    .page-heading .button {
+        /* 文字の大きさを「.875rem」にする。 */
+        font-size: .875rem;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* ランキングのラウンド選択フォーム。 */
+    .round-filter {
+        /* 横幅不足時の折り返しを「wrap」にする。 */
+        flex-wrap: wrap;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.round-filter label」に一致する要素へ、以下の装飾を適用する。 */
+    .round-filter label {
+        /* 子要素の基準サイズを「100%」にする。 */
+        flex-basis: 100%;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.round-filter select」に一致する要素へ、以下の装飾を適用する。 */
+    .round-filter select {
+        /* 伸び・縮み・基準サイズを「1」にする。 */
+        flex: 1;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.panel-heading」に一致する要素へ、以下の装飾を適用する。 */
+    .panel-heading {
+        /* 横幅不足時の折り返しを「wrap」にする。 */
+        flex-wrap: wrap;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 運営ログインフォームを読みやすい幅に抑える。 */
+    .login-panel {
+        /* 外側余白の上下方向を「1rem」にする。 */
+        margin-block: 1rem;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.admin-metrics strong」に一致する要素へ、以下の装飾を適用する。 */
+    .admin-metrics strong {
+        /* 文字の大きさを「1.3rem」にする。 */
+        font-size: 1.3rem;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.admin-nav a」に一致する要素へ、以下の装飾を適用する。 */
+    .admin-nav a {
+        /* 内側余白の左右方向を「.6rem」にする。 */
+        padding-inline: .6rem;
+        /* 文字の大きさを「.9375rem」にする。 */
+        font-size: .9375rem;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}

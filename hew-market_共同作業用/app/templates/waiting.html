@@ -1,0 +1,86 @@
+{# 開始待ち画面。routes/pages.pyからentry（今回の参加記録）とroundを受け取る。pages/waiting.jsが開始状態を確認し、自動で取引画面へ移動する。 #}
+{% extends 'base.html' %}
+{# bodyの画面名を設定する。JavaScriptはこの名前で起動する処理を選ぶ。 #}
+{% block page %}waiting{% endblock %}
+{# 共通レイアウトに差し込む、この画面の本文を定義する。 #}
+{% block content %}
+    {# 関連する表示をまとめ、配置や更新の単位にする。「waiting-layout」はCSSの装飾やJavaScriptから参照する目印。 #}
+    <div class="waiting-layout">
+        {# ひとまとまりの本文を区切る。「panel waiting-panel」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <section class="panel waiting-panel">
+            {# 説明や案内の文章。「eyebrow」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <p class="eyebrow">ROUND {{ round.number }} / STANDBY</p>
+            {# 関連する表示をまとめ、配置や更新の単位にする。「waiting-symbol」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <div class="waiting-symbol" aria-hidden="true">Ⅱ</div>
+            {# 画面全体の見出し。 #}
+            <h1>
+                {# 「{{ entry.nickname }}さん、」の式を評価して表示する。縦棒の後のフィルターは表示形式を整える。 #}
+                {{ entry.nickname }}さん、
+                {# ここで表示を改行する。 #}
+                <br>
+                {# 画面に表示する本文またはラベル。ここでの文字は処理名ではなく表示内容。 #}
+                準備ができました。
+            {# 「h1」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+            </h1>
+            {# 説明や案内の文章。「lead」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <p class="lead">スタッフが開始するまで、このままお待ちください。</p>
+            {# 今回の参加記録の初期残高を表示する。前回の結果を引き継いだ金額ではない。 #}
+            <div class="waiting-funds">
+                {# 行内の文字や値を装飾・更新するための範囲。 #}
+                <span>はじめの資金</span>
+                {# 重要な値や文字を強調する。 #}
+                <strong>
+                    {# 「{{ entry.balance|coin }}」の式を評価して表示する。縦棒の後のフィルターは表示形式を整える。 #}
+                    {{ entry.balance|coin }}
+                    {# 単位や補足を表示する。 #}
+                    <small>HEWCoin</small>
+                {# 「strong」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </strong>
+            {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+            </div>
+            {# waiting.jsが接続状況や開始待ちの案内を書き換える。 #}
+            <p id="connection" class="connection-label" role="status">開始を確認しています。</p>
+            {# 説明や案内の文章。「source-label」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <p class="source-label">{{ round.source.label }}</p>
+        {# 「section」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </section>
+        {# 本文を補足する情報や操作欄をまとめる。「panel」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <aside class="panel">
+            {# 内容のまとまりの見出し。 #}
+            <h2>開始前にチェック</h2>
+            {# 順序を持たない項目一覧。「guide-list」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <ul class="guide-list">
+                {# 一覧の1項目。 #}
+                <li>
+                    {# 重要な値や文字を強調する。 #}
+                    <strong>好きなコインを選ぶ</strong>
+                    {# 説明や案内の文章。 #}
+                    <p>チャートで今までの値動きを確認できます。次の価格はまだ分かりません。</p>
+                {# 「li」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </li>
+                {# 一覧の1項目。 #}
+                <li>
+                    {# 重要な値や文字を強調する。 #}
+                    <strong>買う・売るを決める</strong>
+                    {# 説明や案内の文章。 #}
+                    <p>使える資金と保有量を確認して、取引額を選びます。</p>
+                {# 「li」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </li>
+                {# 一覧の1項目。 #}
+                <li>
+                    {# 重要な値や文字を強調する。 #}
+                    <strong>3分後に振り返る</strong>
+                    {# 説明や案内の文章。 #}
+                    <p>何もしなくても終了します。画面を閉じても時間は進みます。</p>
+                {# 「li」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </li>
+            {# 「ul」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+            </ul>
+            {# 説明や案内の文章。「field-help」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <p class="field-help">通信が切れたら同じブラウザで開き直してください。途中状態または結果に戻れます。</p>
+        {# 「aside」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </aside>
+    {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+    </div>
+{# 共通レイアウトへ差し込む部分の定義をここで終える。 #}
+{% endblock %}

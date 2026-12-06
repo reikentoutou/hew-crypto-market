@@ -1,0 +1,102 @@
+{# 全画面共通の土台。app/__init__.pyの共通値と各ルートの値を使う。子画面はtitle・page・contentを差し替える。CSSと画面別JavaScriptの入口もここで読み込む。 #}
+<!doctype html>
+{# 文書の言語と全体の範囲を指定する。 #}
+<html lang="ja" data-theme="dark">
+    {# 文字コードや読み込むファイルなど、画面の設定をまとめる。 #}
+    <head>
+        {# ブラウザーやJavaScriptが読む画面情報を指定する。 #}
+        <meta charset="utf-8">
+        {# ブラウザーやJavaScriptが読む画面情報を指定する。 #}
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        {# APIのPOST送信時にservices/api.jsが読むトークン。通常フォームは共通macroで同じ値を送る。 #}
+        <meta name="csrf-token" content="{{ session.csrf_token }}">
+        {# ブラウザーやJavaScriptが読む画面情報を指定する。 #}
+        <meta name="theme-color" content="#0c1018">
+        {# ブラウザーのタブに表示するタイトルの範囲。 #}
+        <title>
+            {# ブラウザーのタブに表示する画面名を設定する。 #}
+            {% block title %}HEW Crypto Market{% endblock %}
+        {# 「title」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </title>
+        {# 外部の装飾やアイコンを読み込む。 #}
+        <link rel="icon" href="{{ url_for('static', filename='images/mark.svg') }}" type="image/svg+xml">
+        {# style.cssを入口として共通色・部品・配置・取引画面の装飾を読み込む。 #}
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+        {# index.jsがbodyのdata-pageを見て必要な画面モジュールだけ起動する。 #}
+        <script type="module" src="{{ url_for('static', filename='js/pages/index.js') }}">
+        {# 「script」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </script>
+    {# 「head」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+    </head>
+    {# pageブロックの文字列はJavaScriptの画面名と対応する。空白を混ぜず一致させる。 #}
+    <body data-page="{% block page %}default{% endblock %}">
+        {# 別のURLへ移動するリンク。「skip-link」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <a class="skip-link" href="#main">本文へ移動</a>
+        {# どの画面からも参加・売買・ランキングへ移動できる共通ヘッダー。 #}
+        <header class="site-header">
+            {# 別のURLへ移動するリンク。「brand」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <a class="brand" href="{{ url_for('pages.register') }}">
+                {# 画像を表示する。 #}
+                <img src="{{ url_for('static', filename='images/mark.svg') }}" alt="" width="34" height="34">
+                {# 行内の文字や値を装飾・更新するための範囲。 #}
+                <span>
+                    {# 画面に表示する本文またはラベル。ここでの文字は処理名ではなく表示内容。 #}
+                    HEW
+                    {# 行内の文字や値を装飾・更新するための範囲。「brand-sub」はCSSの装飾やJavaScriptから参照する目印。 #}
+                    <span class="brand-sub">CRYPTO MARKET</span>
+                {# 「span」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </span>
+            {# 「a」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+            </a>
+            {# 画面移動用のリンクをまとめる。「site-nav」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <nav class="site-nav" aria-label="メインメニュー">
+                {# 別のURLへ移動するリンク。 #}
+                <a href="{{ url_for('pages.waiting') }}" {% if request.endpoint in ('pages.trade','pages.waiting') %}aria-current="page"{% endif %}>売買体験</a>
+                {# 別のURLへ移動するリンク。 #}
+                <a href="{{ url_for('pages.ranking') }}" {% if request.endpoint=='pages.ranking' %}aria-current="page"{% endif %}>ランキング</a>
+            {# 「nav」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+            </nav>
+            {# 行内の文字や値を装飾・更新するための範囲。「version」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <span class="version">v{{ app_version }}</span>
+        {# 「header」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </header>
+        {# この版はメモリ保存であることを示す案内。再起動後も保持する永続DBには未接続。 #}
+        <div class="environment-bar">
+            {# 行内の文字や値を装飾・更新するための範囲。 #}
+            <span>開発プレビュー</span>
+            {# 説明や案内の文章。 #}
+            <p>DB未接続。再起動でデータが消えます。</p>
+        {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </div>
+        {# 画面の主要な本文。「main」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <main id="main" class="app-main">
+            {# 操作後にPythonがflashで渡した案内を表示する。 #}
+            {% for message in get_flashed_messages() %}
+                {# 説明や案内の文章。「alert alert-success」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <p class="alert alert-success" role="status">{{ message }}</p>
+            {# 1件ずつ繰り返す表示の範囲をここで終える。 #}
+            {% endfor %}
+            {# 各画面の本文をここへ差し込む。 #}
+            {% block content %}
+            {# 共通レイアウトへ差し込む部分の定義をここで終える。 #}
+            {% endblock %}
+        {# 「main」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </main>
+        {# 画面下部の共通情報をまとめる。「site-footer」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <footer class="site-footer">
+            {# 説明や案内の文章。 #}
+            <p>模擬通貨のみ使用。換金はできません。</p>
+            {# 別のURLへ移動するリンク。 #}
+            <a href="{{ url_for('admin.dashboard') }}">運営画面</a>
+            {# 行内の文字や値を装飾・更新するための範囲。 #}
+            <span>HEW / IH12A-04</span>
+        {# 「footer」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </footer>
+        {# utils/format.jsのtoastが一時通知を入れる領域。読み上げ機能にも変更を通知する。 #}
+        <div id="toast-region" class="toast-region" role="status" aria-live="polite">
+        {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </div>
+    {# 「body」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+    </body>
+{# 「html」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+</html>

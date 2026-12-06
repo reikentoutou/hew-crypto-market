@@ -1,0 +1,70 @@
+{# 運営専用の価格データ確認画面。roundsの元ファイルと抽選された時間帯を表示する。将来の価格を推測できる情報なので、参加者向け画面には出さない。 #}
+{% extends 'base.html' %}
+{# 別テンプレートで定義した共通部品を、この画面から使えるようにする。 #}
+{% from 'components/common.html' import admin_nav %}
+{# 共通レイアウトに差し込む、この画面の本文を定義する。 #}
+{% block content %}
+    {# 説明や案内の文章。「eyebrow」はCSSの装飾やJavaScriptから参照する目印。 #}
+    <p class="eyebrow">MARKET DATA</p>
+    {# 画面全体の見出し。 #}
+    <h1>価格データとラウンド</h1>
+    {# 運営用の画面リンクを表示し、現在の項目を示す。 #}
+    {{ admin_nav('rounds') }}
+    {# 説明や案内の文章。「alert」はCSSの装飾やJavaScriptから参照する目印。 #}
+    <p class="alert">過去のBitcoin価格を再生します。下記の元期間は運営専用です。参加者へ未来の価格を知らせないでください。</p>
+    {# 各ラウンドが使ったデータ種別と抽選元期間を運営向けに並べる。 #}
+    {% for round in rounds %}
+        {# ひとまとまりの本文を区切る。「panel」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <section class="panel">
+            {# 関連する表示をまとめ、配置や更新の単位にする。「panel-heading」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <div class="panel-heading">
+                {# 内容のまとまりの見出し。 #}
+                <h2>第{{ round.number }}回</h2>
+                {# 行内の文字や値を装飾・更新するための範囲。「badge」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <span class="badge">{{ {'waiting':'待機','active':'体験中','finished':'確定'}[round.status] }}</span>
+            {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+            </div>
+            {# 説明や案内の文章。 #}
+            <p>{{ round.source.label }}</p>
+            {# 「if round.source.kind=='historical'」の条件に当てはまる場合だけ、続く内容を表示する。 #}
+            {% if round.source.kind=='historical' %}
+                {# 説明や案内の文章。「field-help」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <p class="field-help">元ファイル：{{ round.source.file }}</p>
+                {# 項目名と値の組をまとめる。「quote-details」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <dl class="quote-details">
+                    {# 銘柄ごとに選ばれた過去12時間の開始・終了UTC秒を表示する。 #}
+                    {% for symbol, period in round.source.periods.items() %}
+                        {# 関連する表示をまとめ、配置や更新の単位にする。 #}
+                        <div>
+                            {# 説明する項目名。 #}
+                            <dt>{{ symbol }} / UTC秒</dt>
+                            {# 項目に対応する値。 #}
+                            <dd>{{ period.start }} 〜 {{ period.end }}</dd>
+                        {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                        </div>
+                    {# 1件ずつ繰り返す表示の範囲をここで終える。 #}
+                    {% endfor %}
+                {# 「dl」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </dl>
+            {# 直前の条件に当てはまらない場合、または繰り返すデータがない場合の表示。 #}
+            {% else %}
+                {# 説明や案内の文章。「muted」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <p class="muted">実データ未取込のため、動作確認用サンプルです。</p>
+            {# 条件による表示の切り替えをここで終える。 #}
+            {% endif %}
+        {# 「section」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </section>
+    {# 直前の条件に当てはまらない場合、または繰り返すデータがない場合の表示。 #}
+    {% else %}
+        {# ひとまとまりの本文を区切る。「panel empty-state」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <section class="panel empty-state">
+            {# 重要な値や文字を強調する。 #}
+            <strong>ラウンドがありません</strong>
+            {# 説明や案内の文章。 #}
+            <p>市場管理から作成してください。</p>
+        {# 「section」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </section>
+    {# 1件ずつ繰り返す表示の範囲をここで終える。 #}
+    {% endfor %}
+{# 共通レイアウトへ差し込む部分の定義をここで終える。 #}
+{% endblock %}

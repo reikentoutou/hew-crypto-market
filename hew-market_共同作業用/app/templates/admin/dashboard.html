@@ -1,0 +1,250 @@
+{# 運営の市場管理画面。現在のround・参加entries・取引件数trade_countを表示する。各POSTフォームはroutes/admin.pyで認証と状態を確認してから変更される。 #}
+{% extends 'base.html' %}
+{# 別テンプレートで定義した共通部品を、この画面から使えるようにする。 #}
+{% from 'components/common.html' import csrf, admin_nav %}
+{# bodyの画面名を設定する。JavaScriptはこの名前で起動する処理を選ぶ。 #}
+{% block page %}admin{% endblock %}
+{# 共通レイアウトに差し込む、この画面の本文を定義する。 #}
+{% block content %}
+    {# 関連する表示をまとめ、配置や更新の単位にする。「page-heading」はCSSの装飾やJavaScriptから参照する目印。 #}
+    <div class="page-heading">
+        {# 関連する表示をまとめ、配置や更新の単位にする。 #}
+        <div>
+            {# 説明や案内の文章。「eyebrow」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <p class="eyebrow">STAFF DASHBOARD</p>
+            {# 画面全体の見出し。 #}
+            <h1>市場管理</h1>
+        {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </div>
+        {# 入力をまとめて指定先へ送る。送信方法はpost。 #}
+        <form action="{{ url_for('admin.logout') }}" method="post">
+            {# フォーム送信元を確認するための隠しトークンを出力する。 #}
+            {{ csrf() }}
+            {# クリックやキーボードで実行する操作。「button button-secondary」はCSSの装飾やJavaScriptから参照する目印。typeがsubmitならフォーム送信、buttonならJavaScriptなどの操作に使う。 #}
+            <button class="button button-secondary" type="submit">ログアウト</button>
+        {# 「form」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </form>
+    {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+    </div>
+    {# 運営用の画面リンクを表示し、現在の項目を示す。 #}
+    {{ admin_nav('dashboard') }}
+    {# 関連する表示をまとめ、配置や更新の単位にする。「admin-layout」はCSSの装飾やJavaScriptから参照する目印。 #}
+    <div class="admin-layout">
+        {# ひとまとまりの本文を区切る。「panel」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <section class="panel">
+            {# 関連する表示をまとめ、配置や更新の単位にする。「panel-heading」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <div class="panel-heading">
+                {# 内容のまとまりの見出し。 #}
+                <h2>
+                    {# 「if round」の条件に当てはまる場合だけ、続く内容を表示する。 #}
+                    {% if round %}
+                        {# 画面に表示する本文またはラベル。ここでの文字は処理名ではなく表示内容。 #}
+                        第{{ round.number }}ラウンド
+                    {# 直前の条件に当てはまらない場合、または繰り返すデータがない場合の表示。 #}
+                    {% else %}
+                        {# 画面に表示する本文またはラベル。ここでの文字は処理名ではなく表示内容。 #}
+                        受付の準備
+                    {# 条件による表示の切り替えをここで終える。 #}
+                    {% endif %}
+                {# 「h2」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </h2>
+                {# 行内の文字や値を装飾・更新するための範囲。「badge」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <span class="badge">{{ {'waiting':'開始待ち','active':'体験中','finished':'確定済み'}[round.status] if round else '未作成' }}</span>
+            {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+            </div>
+            {# 「if round」の条件に当てはまる場合だけ、続く内容を表示する。 #}
+            {% if round %}
+                {# 説明や案内の文章。「source-label」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <p class="source-label">{{ round.source.label }}</p>
+                {# 関連する表示をまとめ、配置や更新の単位にする。「admin-metrics」はCSSの装飾やJavaScriptから参照する目印。 #}
+                <div class="admin-metrics">
+                    {# 関連する表示をまとめ、配置や更新の単位にする。 #}
+                    <div>
+                        {# 行内の文字や値を装飾・更新するための範囲。 #}
+                        <span>参加体験数</span>
+                        {# 重要な値や文字を強調する。 #}
+                        <strong>{{ entries|length }}</strong>
+                    {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                    </div>
+                    {# 関連する表示をまとめ、配置や更新の単位にする。 #}
+                    <div>
+                        {# 行内の文字や値を装飾・更新するための範囲。 #}
+                        <span>新規受付</span>
+                        {# 重要な値や文字を強調する。 #}
+                        <strong>{{ '受付中' if round.accepting else '停止中' }}</strong>
+                    {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                    </div>
+                    {# 関連する表示をまとめ、配置や更新の単位にする。 #}
+                    <div>
+                        {# 行内の文字や値を装飾・更新するための範囲。 #}
+                        <span>取引件数</span>
+                        {# 重要な値や文字を強調する。 #}
+                        <strong>{{ trade_count }}</strong>
+                    {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                    </div>
+                {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </div>
+                {# 待機中だけ開始と受付切り替えを表示する。進行中・確定済みでは別の案内にする。 #}
+                {% if round.status=='waiting' %}
+                    {# 関連する表示をまとめ、配置や更新の単位にする。「actions」はCSSの装飾やJavaScriptから参照する目印。 #}
+                    <div class="actions">
+                        {# 登録済み参加者を同じ開始時刻で開始する。実際の状態変更はPythonの処理が担当する。 #}
+                        <form action="{{ url_for('admin.start') }}" method="post">
+                            {# フォーム送信元を確認するための隠しトークンを出力する。 #}
+                            {{ csrf() }}
+                            {# クリックやキーボードで実行する操作。「button button-primary」はCSSの装飾やJavaScriptから参照する目印。typeがsubmitならフォーム送信、buttonならJavaScriptなどの操作に使う。 #}
+                            <button class="button button-primary" type="submit" {% if not entries %}disabled{% endif %}>全員の3分間を開始</button>
+                        {# 「form」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                        </form>
+                        {# 次の受付状態を隠し値で送り、運営側の処理で切り替える。 #}
+                        <form action="{{ url_for('admin.reception') }}" method="post">
+                            {# フォーム送信元を確認するための隠しトークンを出力する。 #}
+                            {{ csrf() }}
+                            {# 入力値を受け取る。種類はhidden、送信項目名は「accepting」。 #}
+                            <input type="hidden" name="accepting" value="{{ '0' if round.accepting else '1' }}">
+                            {# クリックやキーボードで実行する操作。「button button-secondary」はCSSの装飾やJavaScriptから参照する目印。typeがsubmitならフォーム送信、buttonならJavaScriptなどの操作に使う。 #}
+                            <button class="button button-secondary" type="submit">{{ '新規受付を停止' if round.accepting else '新規受付を再開' }}</button>
+                        {# 「form」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                        </form>
+                    {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                    </div>
+                {# 「elif round.status=='active'」の条件に当てはまる場合だけ、続く内容を表示する。 #}
+                {% elif round.status=='active' %}
+                    {# 説明や案内の文章。「alert alert-success」はCSSの装飾やJavaScriptから参照する目印。 #}
+                    <p class="alert alert-success">体験が進行中です。180秒で自動終了します。</p>
+                    {# クリックやキーボードで実行する操作。「button button-secondary」はCSSの装飾やJavaScriptから参照する目印。typeがsubmitならフォーム送信、buttonならJavaScriptなどの操作に使う。 #}
+                    <button type="button" class="button button-secondary" data-reload>状況を更新</button>
+                {# 直前の条件に当てはまらない場合、または繰り返すデータがない場合の表示。 #}
+                {% else %}
+                    {# 関連する表示をまとめ、配置や更新の単位にする。「actions」はCSSの装飾やJavaScriptから参照する目印。 #}
+                    <div class="actions">
+                        {# 別のURLへ移動するリンク。「button button-secondary」はCSSの装飾やJavaScriptから参照する目印。 #}
+                        <a class="button button-secondary" href="{{ url_for('pages.ranking', round=round.id) }}">この回の結果を見る</a>
+                    {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                    </div>
+                {# 条件による表示の切り替えをここで終える。 #}
+                {% endif %}
+            {# 直前の条件に当てはまらない場合、または繰り返すデータがない場合の表示。 #}
+            {% else %}
+                {# 説明や案内の文章。 #}
+                <p>ラウンドを作成すると、3コイン分の価格が抽選され、来場者の登録を受け付けます。</p>
+            {# 条件による表示の切り替えをここで終える。 #}
+            {% endif %}
+            {# 未作成または終了後だけ次回のラウンド作成を案内する。進行中の上書きは受け付けない。 #}
+            {% if not round or round.status=='finished' %}
+                {# 入力をまとめて指定先へ送る。「new-round-form」はCSSの装飾やJavaScriptから参照する目印。送信方法はpost。 #}
+                <form class="new-round-form" action="{{ url_for('admin.new_round') }}" method="post">
+                    {# フォーム送信元を確認するための隠しトークンを出力する。 #}
+                    {{ csrf() }}
+                    {# クリックやキーボードで実行する操作。「button button-primary」はCSSの装飾やJavaScriptから参照する目印。typeがsubmitならフォーム送信、buttonならJavaScriptなどの操作に使う。 #}
+                    <button class="button button-primary" type="submit">次のラウンドを作成・受付開始</button>
+                {# 「form」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </form>
+            {# 条件による表示の切り替えをここで終える。 #}
+            {% endif %}
+        {# 「section」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </section>
+        {# 本文を補足する情報や操作欄をまとめる。「panel」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <aside class="panel">
+            {# 内容のまとまりの見出し。 #}
+            <h2>当日の進め方</h2>
+            {# 順序を持たない項目一覧。「guide-list」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <ul class="guide-list">
+                {# 一覧の1項目。 #}
+                <li>
+                    {# 重要な値や文字を強調する。 #}
+                    <strong>受付を始める</strong>
+                    {# 説明や案内の文章。 #}
+                    <p>ラウンドを作成して、参加画面から登録を案内。</p>
+                {# 「li」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </li>
+                {# 一覧の1項目。 #}
+                <li>
+                    {# 重要な値や文字を強調する。 #}
+                    <strong>全員がそろったら開始</strong>
+                    {# 説明や案内の文章。 #}
+                    <p>参加者名を確認し、一斉に3分間を開始。</p>
+                {# 「li」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </li>
+                {# 一覧の1項目。 #}
+                <li>
+                    {# 重要な値や文字を強調する。 #}
+                    <strong>結果を確認</strong>
+                    {# 説明や案内の文章。 #}
+                    <p>終了後、次のラウンドを作成。</p>
+                {# 「li」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </li>
+            {# 「ul」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+            </ul>
+        {# 「aside」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </aside>
+    {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+    </div>
+    {# ひとまとまりの本文を区切る。「panel」はCSSの装飾やJavaScriptから参照する目印。 #}
+    <section class="panel">
+        {# 関連する表示をまとめ、配置や更新の単位にする。「panel-heading」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <div class="panel-heading">
+            {# 内容のまとまりの見出し。 #}
+            <h2>今回の参加者</h2>
+            {# 行内の文字や値を装飾・更新するための範囲。「muted」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <span class="muted">{{ entries|length }}体験</span>
+        {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </div>
+        {# 関連する表示をまとめ、配置や更新の単位にする。「table-scroll」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <div class="table-scroll">
+            {# 一覧を行と列の表で表示する。 #}
+            <table>
+                {# 表の列見出し部分。 #}
+                <thead>
+                    {# 表の1行。 #}
+                    <tr>
+                        {# 表の項目名を示すマス。 #}
+                        <th>ニックネーム</th>
+                        {# 表の項目名を示すマス。 #}
+                        <th>残高</th>
+                        {# 表の項目名を示すマス。 #}
+                        <th>取引件数</th>
+                        {# 表の項目名を示すマス。 #}
+                        <th>状態</th>
+                    {# 「tr」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                    </tr>
+                {# 「thead」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </thead>
+                {# 表のデータ部分。 #}
+                <tbody>
+                    {# 現在のラウンドにひも付く参加者の残高・件数・確定状態を表示する。 #}
+                    {% for entry in entries %}
+                        {# 表の1行。 #}
+                        <tr>
+                            {# 表の項目名を示すマス。 #}
+                            <th>{{ entry.nickname }}</th>
+                            {# 表の値を表示するマス。 #}
+                            <td>{{ entry.balance|coin }}</td>
+                            {# 表の値を表示するマス。 #}
+                            <td>{{ entry.trades|length }}</td>
+                            {# 表の値を表示するマス。 #}
+                            <td>{{ '確定' if entry.result else '参加中' }}</td>
+                        {# 「tr」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                        </tr>
+                    {# 直前の条件に当てはまらない場合、または繰り返すデータがない場合の表示。 #}
+                    {% else %}
+                        {# 表の1行。 #}
+                        <tr>
+                            {# 表の値を表示するマス。「empty-cell」はCSSの装飾やJavaScriptから参照する目印。 #}
+                            <td colspan="4" class="empty-cell">まだ登録がありません。</td>
+                        {# 「tr」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                        </tr>
+                    {# 1件ずつ繰り返す表示の範囲をここで終える。 #}
+                    {% endfor %}
+                {# 「tbody」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+                </tbody>
+            {# 「table」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+            </table>
+        {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </div>
+    {# 「section」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+    </section>
+    {# 説明や案内の文章。「field-help」はCSSの装飾やJavaScriptから参照する目印。 #}
+    <p class="field-help">この版はメモリ保存・単一プロセスです。再起動で記録が消えます。展示本番の運用はDB接続後に確認してください。</p>
+{# 共通レイアウトへ差し込む部分の定義をここで終える。 #}
+{% endblock %}

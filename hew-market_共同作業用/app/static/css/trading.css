@@ -1,0 +1,742 @@
+/* trade.html専用の配置と装飾。価格選択、チャート、注文フォーム、資産欄を並べる。売買の判定や価格計算は行わない。 */
+/* 残り時間と接続状態を表示する。 */
+.round-timer {
+    /* 要素の並べ方・表示方法を「flex」にする。 */
+    display: flex;
+    /* 交差方向の子要素のそろえ方を「center」にする。 */
+    align-items: center;
+    /* 子要素同士の間隔を「.8rem」にする。 */
+    gap: .8rem;
+    /* 内側の余白を「.8rem 1rem」にする。 */
+    padding: .8rem 1rem;
+    /* 枠線を「1px solid var(--border-primary)」にする。 */
+    border: 1px solid var(--border-primary);
+    /* 角丸の大きさを「var(--radius-md)」にする。 */
+    border-radius: var(--radius-md);
+    /* 空白と改行の扱いを「nowrap」にする。 */
+    white-space: nowrap;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.round-timer span」に一致する要素へ、以下の装飾を適用する。 */
+.round-timer span {
+    /* 文字の色を「var(--text-secondary)」にする。 */
+    color: var(--text-secondary);
+    /* 文字の大きさを「.875rem」にする。 */
+    font-size: .875rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.round-timer strong」に一致する要素へ、以下の装飾を適用する。 */
+.round-timer strong {
+    /* 文字の大きさを「1.75rem」にする。 */
+    font-size: 1.75rem;
+    /* 行の高さを「1.2」にする。 */
+    line-height: 1.2;
+    /* 数字の表示形式を「tabular-nums」にする。 */
+    font-variant-numeric: tabular-nums;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.round-timer small」に一致する要素へ、以下の装飾を適用する。 */
+.round-timer small {
+    /* 文字の色を「var(--color-buy)」にする。 */
+    color: var(--color-buy);
+    /* 文字の大きさを「.875rem」にする。 */
+    font-size: .875rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 価格データ種別と次回更新までの案内。 */
+.source-strip {
+    /* 要素の並べ方・表示方法を「flex」にする。 */
+    display: flex;
+    /* 子要素同士の間隔を「.75rem」にする。 */
+    gap: .75rem;
+    /* 交差方向の子要素のそろえ方を「center」にする。 */
+    align-items: center;
+    /* 内側の余白を「.8rem 0 1.5rem」にする。 */
+    padding: .8rem 0 1.5rem;
+    /* 文字の大きさを「.875rem」にする。 */
+    font-size: .875rem;
+    /* 文字の色を「var(--text-secondary)」にする。 */
+    color: var(--text-secondary);
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.source-strip p」に一致する要素へ、以下の装飾を適用する。 */
+.source-strip p {
+    /* 外側の余白を「0」にする。 */
+    margin: 0;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.source-strip > span:last-child」に一致する要素へ、以下の装飾を適用する。 */
+.source-strip > span:last-child {
+    /* 外側余白の左側を「auto」にする。 */
+    margin-left: auto;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 3コインの選択ボタンを並べる。 */
+.market-strip {
+    /* 要素の並べ方・表示方法を「grid」にする。 */
+    display: grid;
+    /* グリッドの列数と各列の幅を「repeat(3, 1fr)」にする。 */
+    grid-template-columns: repeat(3, 1fr);
+    /* 子要素同士の間隔を「1rem」にする。 */
+    gap: 1rem;
+    /* 外側余白の下側を「1.5rem」にする。 */
+    margin-bottom: 1.5rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.market-token」に一致する要素へ、以下の装飾を適用する。 */
+.market-token {
+    /* 要素の並べ方・表示方法を「flex」にする。 */
+    display: flex;
+    /* 子要素同士の間隔を「.75rem」にする。 */
+    gap: .75rem;
+    /* 交差方向の子要素のそろえ方を「center」にする。 */
+    align-items: center;
+    /* 文字の横方向のそろえ方を「left」にする。 */
+    text-align: left;
+    /* 文字の色を「var(--text-primary)」にする。 */
+    color: var(--text-primary);
+    /* 枠線を「1px solid var(--border-secondary)」にする。 */
+    border: 1px solid var(--border-secondary);
+    /* 背景を「var(--bg-secondary)」にする。 */
+    background: var(--bg-secondary);
+    /* 角丸の大きさを「var(--radius-md)」にする。 */
+    border-radius: var(--radius-md);
+    /* 内側の余白を「1rem」にする。 */
+    padding: 1rem;
+    /* ポインターの形を「pointer」にする。 */
+    cursor: pointer;
+    /* 横幅の下限を「0」にする。 */
+    min-width: 0;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* JavaScriptが更新した選択状態に合わせ、現在のコインを強調する。 */
+.market-token[aria-pressed=true] {
+    /* 枠線の色を「var(--color-primary)」にする。 */
+    border-color: var(--color-primary);
+    /* 背景を「#a4a4ff0c」にする。 */
+    background: #a4a4ff0c;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.market-token strong, .market-token small」に一致する要素へ、以下の装飾を適用する。 */
+.market-token strong, .market-token small {
+    /* 要素の並べ方・表示方法を「block」にする。 */
+    display: block;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.market-token small」に一致する要素へ、以下の装飾を適用する。 */
+.market-token small {
+    /* 文字の色を「var(--text-secondary)」にする。 */
+    color: var(--text-secondary);
+    /* 文字の大きさを「.875rem」にする。 */
+    font-size: .875rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.token-quote」に一致する要素へ、以下の装飾を適用する。 */
+.token-quote {
+    /* 外側余白の左側を「auto」にする。 */
+    margin-left: auto;
+    /* 文字の横方向のそろえ方を「right」にする。 */
+    text-align: right;
+    /* 数字の表示形式を「tabular-nums」にする。 */
+    font-variant-numeric: tabular-nums;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.token-quote strong」に一致する要素へ、以下の装飾を適用する。 */
+.token-quote strong {
+    /* 文字の大きさを「1.25rem」にする。 */
+    font-size: 1.25rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* チャート・注文・資産・履歴を配置する取引画面の基本グリッド。 */
+.desk-grid {
+    /* 要素の並べ方・表示方法を「grid」にする。 */
+    display: grid;
+    /* グリッドの列数と各列の幅を「minmax(0, 1.9fr) minmax(310px, 1fr)」にする。 */
+    grid-template-columns: minmax(0, 1.9fr) minmax(310px, 1fr);
+    /* 子要素同士の間隔を「1.5rem」にする。 */
+    gap: 1.5rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.chart-title」に一致する要素へ、以下の装飾を適用する。 */
+.chart-title {
+    /* 要素の並べ方・表示方法を「flex」にする。 */
+    display: flex;
+    /* 交差方向の子要素のそろえ方を「baseline」にする。 */
+    align-items: baseline;
+    /* 子要素同士の間隔を「.75rem」にする。 */
+    gap: .75rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.chart-title h2」に一致する要素へ、以下の装飾を適用する。 */
+.chart-title h2 {
+    /* 文字の大きさを「1.25rem」にする。 */
+    font-size: 1.25rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「#chart-price」に一致する要素へ、以下の装飾を適用する。 */
+#chart-price {
+    /* 文字の大きさを「1.75rem」にする。 */
+    font-size: 1.75rem;
+    /* 文字の太さを「700」にする。 */
+    font-weight: 700;
+    /* 数字の表示形式を「tabular-nums」にする。 */
+    font-variant-numeric: tabular-nums;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.change-value」に一致する要素へ、以下の装飾を適用する。 */
+.change-value {
+    /* 文字の大きさを「.9375rem」にする。 */
+    font-size: .9375rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* チャートの表示枠。canvasの再描画はPriceChartが担当する。 */
+.main-chart {
+    /* 高さを「260px」にする。 */
+    height: 260px;
+    /* 配置位置の基準を「relative」にする。 */
+    position: relative;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.main-chart canvas」に一致する要素へ、以下の装飾を適用する。 */
+.main-chart canvas {
+    /* 要素の並べ方・表示方法を「block」にする。 */
+    display: block;
+    /* 高さを「100%」にする。 */
+    height: 100%;
+    /* 横幅を「100%」にする。 */
+    width: 100%;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* まだ価格が動いていないときの案内をチャート内に重ねる。 */
+#chart-empty {
+    /* 配置位置の基準を「absolute」にする。 */
+    position: absolute;
+    /* 上端からの距離を「40%」にする。 */
+    top: 40%;
+    /* 左端からの距離を「15%」にする。 */
+    left: 15%;
+    /* 右端からの距離を「10%」にする。 */
+    right: 10%;
+    /* 文字の色を「var(--text-secondary)」にする。 */
+    color: var(--text-secondary);
+    /* 文字の大きさを「.875rem」にする。 */
+    font-size: .875rem;
+    /* 文字の横方向のそろえ方を「center」にする。 */
+    text-align: center;
+    /* 背景を「#141a25dd」にする。 */
+    background: #141a25dd;
+    /* 内側の余白を「.6rem」にする。 */
+    padding: .6rem;
+    /* 角丸の大きさを「var(--radius-sm)」にする。 */
+    border-radius: var(--radius-sm);
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.chart-caption」に一致する要素へ、以下の装飾を適用する。 */
+.chart-caption {
+    /* 要素の並べ方・表示方法を「flex」にする。 */
+    display: flex;
+    /* 主方向の子要素の並べ方を「space-between」にする。 */
+    justify-content: space-between;
+    /* 文字の色を「var(--text-secondary)」にする。 */
+    color: var(--text-secondary);
+    /* 文字の大きさを「.875rem」にする。 */
+    font-size: .875rem;
+    /* 外側の余白を「.75rem 0 1rem」にする。 */
+    margin: .75rem 0 1rem;
+    /* 子要素同士の間隔を「1rem」にする。 */
+    gap: 1rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 注文に使える残高を強調する。 */
+.available-balance {
+    /* 枠線の下側を「1px solid var(--border-secondary)」にする。 */
+    border-bottom: 1px solid var(--border-secondary);
+    /* 内側余白の下側を「1rem」にする。 */
+    padding-bottom: 1rem;
+    /* 外側余白の下側を「1rem」にする。 */
+    margin-bottom: 1rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.available-balance span」に一致する要素へ、以下の装飾を適用する。 */
+.available-balance span {
+    /* 要素の並べ方・表示方法を「block」にする。 */
+    display: block;
+    /* 文字の色を「var(--text-secondary)」にする。 */
+    color: var(--text-secondary);
+    /* 文字の大きさを「.875rem」にする。 */
+    font-size: .875rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.available-balance strong」に一致する要素へ、以下の装飾を適用する。 */
+.available-balance strong {
+    /* 文字の大きさを「1.8rem」にする。 */
+    font-size: 1.8rem;
+    /* 数字の表示形式を「tabular-nums」にする。 */
+    font-variant-numeric: tabular-nums;
+    /* 外側余白の右側を「.4rem」にする。 */
+    margin-right: .4rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.available-balance small」に一致する要素へ、以下の装飾を適用する。 */
+.available-balance small {
+    /* 文字の色を「var(--text-secondary)」にする。 */
+    color: var(--text-secondary);
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「fieldset」に一致する要素へ、以下の装飾を適用する。 */
+fieldset {
+    /* 枠線を「0」にする。 */
+    border: 0;
+    /* 内側の余白を「0」にする。 */
+    padding: 0;
+    /* 外側の余白を「0 0 1rem」にする。 */
+    margin: 0 0 1rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「legend」に一致する要素へ、以下の装飾を適用する。 */
+legend {
+    /* 文字の色を「var(--text-secondary)」にする。 */
+    color: var(--text-secondary);
+    /* 文字の大きさを「.875rem」にする。 */
+    font-size: .875rem;
+    /* 外側余白の下側を「.5rem」にする。 */
+    margin-bottom: .5rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 売買区分と取引額のラジオボタンを、押せる選択肢として並べる。 */
+.segmented, .amount-options {
+    /* 要素の並べ方・表示方法を「flex」にする。 */
+    display: flex;
+    /* 子要素同士の間隔を「.5rem」にする。 */
+    gap: .5rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.segmented label, .amount-options label」に一致する要素へ、以下の装飾を適用する。 */
+.segmented label, .amount-options label {
+    /* 伸び・縮み・基準サイズを「1」にする。 */
+    flex: 1;
+    /* 配置位置の基準を「relative」にする。 */
+    position: relative;
+    /* ポインターの形を「pointer」にする。 */
+    cursor: pointer;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 元の入力要素を残して見た目を調整し、キーボード操作と選択状態を維持する。 */
+.segmented input, .amount-options input {
+    /* 配置位置の基準を「absolute」にする。 */
+    position: absolute;
+    /* 不透明度を「0」にする。 */
+    opacity: 0;
+    /* 横幅を「1px」にする。 */
+    width: 1px;
+    /* 高さを「1px」にする。 */
+    height: 1px;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.segmented span, .amount-options span」に一致する要素へ、以下の装飾を適用する。 */
+.segmented span, .amount-options span {
+    /* 要素の並べ方・表示方法を「grid」にする。 */
+    display: grid;
+    /* グリッド内の縦横のそろえ方を「center」にする。 */
+    place-items: center;
+    /* 内側の余白を「.65rem」にする。 */
+    padding: .65rem;
+    /* 枠線を「1px solid var(--border-primary)」にする。 */
+    border: 1px solid var(--border-primary);
+    /* 角丸の大きさを「var(--radius-sm)」にする。 */
+    border-radius: var(--radius-sm);
+    /* 文字の大きさを「.9375rem」にする。 */
+    font-size: .9375rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.segmented input:focus-visible + span, .amount-options input:focus-visible + span」に一致する要素へ、以下の装飾を適用する。 */
+.segmented input:focus-visible + span, .amount-options input:focus-visible + span {
+    /* 選択時などの輪郭線を「3px solid var(--color-warning)」にする。 */
+    outline: 3px solid var(--color-warning);
+    /* 輪郭線を枠から離す距離を「2px」にする。 */
+    outline-offset: 2px;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 購入が選択されたときの緑系の表示。売却と金額選択は後続の指定で区別する。 */
+.buy-option input:checked + span {
+    /* 背景を「#65d8b117」にする。 */
+    background: #65d8b117;
+    /* 枠線の色を「var(--color-buy)」にする。 */
+    border-color: var(--color-buy);
+    /* 文字の色を「var(--color-buy)」にする。 */
+    color: var(--color-buy);
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.sell-option input:checked + span」に一致する要素へ、以下の装飾を適用する。 */
+.sell-option input:checked + span {
+    /* 背景を「#ff8e9d17」にする。 */
+    background: #ff8e9d17;
+    /* 枠線の色を「var(--color-sell)」にする。 */
+    border-color: var(--color-sell);
+    /* 文字の色を「var(--color-sell)」にする。 */
+    color: var(--color-sell);
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.amount-options input:checked + span」に一致する要素へ、以下の装飾を適用する。 */
+.amount-options input:checked + span {
+    /* 枠線の色を「var(--color-primary)」にする。 */
+    border-color: var(--color-primary);
+    /* 背景を「#a4a4ff16」にする。 */
+    background: #a4a4ff16;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.order-preview」に一致する要素へ、以下の装飾を適用する。 */
+.order-preview {
+    /* 要素の並べ方・表示方法を「flex」にする。 */
+    display: flex;
+    /* 主方向の子要素の並べ方を「space-between」にする。 */
+    justify-content: space-between;
+    /* 子要素同士の間隔を「1rem」にする。 */
+    gap: 1rem;
+    /* 文字の大きさを「.875rem」にする。 */
+    font-size: .875rem;
+    /* 外側の余白を「1.3rem 0」にする。 */
+    margin: 1.3rem 0;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.order-preview span」に一致する要素へ、以下の装飾を適用する。 */
+.order-preview span {
+    /* 文字の色を「var(--text-secondary)」にする。 */
+    color: var(--text-secondary);
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 見積もり中・注文完了・再確認などのメッセージ欄。 */
+.order-feedback {
+    /* 文字の大きさを「.9375rem」にする。 */
+    font-size: .9375rem;
+    /* 外側の余白を「1rem 0 0」にする。 */
+    margin: 1rem 0 0;
+    /* 文字の色を「var(--color-warning)」にする。 */
+    color: var(--color-warning);
+    /* 長い単語の折り返し方を「anywhere」にする。 */
+    overflow-wrap: anywhere;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 総資産・保有評価額・損益を並べる。 */
+.portfolio-stats {
+    /* 要素の並べ方・表示方法を「flex」にする。 */
+    display: flex;
+    /* 子要素同士の間隔を「1.5rem」にする。 */
+    gap: 1.5rem;
+    /* 外側の余白を「1rem 0」にする。 */
+    margin: 1rem 0;
+    /* 内側余白の下側を「1rem」にする。 */
+    padding-bottom: 1rem;
+    /* 枠線の下側を「1px solid var(--border-secondary)」にする。 */
+    border-bottom: 1px solid var(--border-secondary);
+    /* 横幅不足時の折り返しを「wrap」にする。 */
+    flex-wrap: wrap;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.portfolio-stats > div」に一致する要素へ、以下の装飾を適用する。 */
+.portfolio-stats > div {
+    /* 伸び・縮み・基準サイズを「1」にする。 */
+    flex: 1;
+    /* 横幅の下限を「130px」にする。 */
+    min-width: 130px;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.portfolio-stats span」に一致する要素へ、以下の装飾を適用する。 */
+.portfolio-stats span {
+    /* 要素の並べ方・表示方法を「block」にする。 */
+    display: block;
+    /* 文字の大きさを「.875rem」にする。 */
+    font-size: .875rem;
+    /* 文字の色を「var(--text-secondary)」にする。 */
+    color: var(--text-secondary);
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.portfolio-stats strong」に一致する要素へ、以下の装飾を適用する。 */
+.portfolio-stats strong {
+    /* 要素の並べ方・表示方法を「block」にする。 */
+    display: block;
+    /* 文字の大きさを「1.4rem」にする。 */
+    font-size: 1.4rem;
+    /* 数字の表示形式を「tabular-nums」にする。 */
+    font-variant-numeric: tabular-nums;
+    /* 外側余白の上側を「.25rem」にする。 */
+    margin-top: .25rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.history-panel th, .history-panel td」に一致する要素へ、以下の装飾を適用する。 */
+.history-panel th, .history-panel td {
+    /* 文字の大きさを「.875rem」にする。 */
+    font-size: .875rem;
+    /* 内側余白の左右方向を「.5rem」にする。 */
+    padding-inline: .5rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* この画面幅以下では列数や余白を調整し、狭い画面でも操作できる配置にする。 */
+@media (max-width: 1050px) {
+    /* 「.round-timer small」に一致する要素へ、以下の装飾を適用する。 */
+    .round-timer small {
+        /* 要素の並べ方・表示方法を「none」にする。 */
+        display: none;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* チャート・注文・資産・履歴を配置する取引画面の基本グリッド。 */
+    .desk-grid {
+        /* グリッドの列数と各列の幅を「minmax(0, 1.5fr) minmax(290px, 1fr)」にする。 */
+        grid-template-columns: minmax(0, 1.5fr) minmax(290px, 1fr);
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.market-token」に一致する要素へ、以下の装飾を適用する。 */
+    .market-token {
+        /* 横幅不足時の折り返しを「wrap」にする。 */
+        flex-wrap: wrap;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.market-token .token-quote」に一致する要素へ、以下の装飾を適用する。 */
+    .market-token .token-quote {
+        /* 子要素の基準サイズを「100%」にする。 */
+        flex-basis: 100%;
+        /* 文字の横方向のそろえ方を「left」にする。 */
+        text-align: left;
+        /* 外側の余白を「0」にする。 */
+        margin: 0;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.market-token .token-quote strong, .market-token .token-quote small」に一致する要素へ、以下の装飾を適用する。 */
+    .market-token .token-quote strong, .market-token .token-quote small {
+        /* 要素の並べ方・表示方法を「inline-block」にする。 */
+        display: inline-block;
+        /* 外側余白の右側を「.5rem」にする。 */
+        margin-right: .5rem;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* この画面幅以下では列数や余白を調整し、狭い画面でも操作できる配置にする。 */
+@media (max-width: 760px) {
+    /* チャート・注文・資産・履歴を配置する取引画面の基本グリッド。 */
+    .desk-grid {
+        /* グリッドの列数と各列の幅を「1fr」にする。 */
+        grid-template-columns: 1fr;
+        /* 子要素同士の間隔を「1rem」にする。 */
+        gap: 1rem;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.chart-panel」に一致する要素へ、以下の装飾を適用する。 */
+    .chart-panel {
+        /* 表示する並び順を「0」にする。 */
+        order: 0;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.order-panel」に一致する要素へ、以下の装飾を適用する。 */
+    .order-panel {
+        /* 表示する並び順を「1」にする。 */
+        order: 1;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.portfolio-panel」に一致する要素へ、以下の装飾を適用する。 */
+    .portfolio-panel {
+        /* 表示する並び順を「2」にする。 */
+        order: 2;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.history-panel」に一致する要素へ、以下の装飾を適用する。 */
+    .history-panel {
+        /* 表示する並び順を「3」にする。 */
+        order: 3;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 3コインの選択ボタンを並べる。 */
+    .market-strip {
+        /* 子要素同士の間隔を「.5rem」にする。 */
+        gap: .5rem;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.market-token」に一致する要素へ、以下の装飾を適用する。 */
+    .market-token {
+        /* 内側の余白を「.75rem .6rem」にする。 */
+        padding: .75rem .6rem;
+        /* 子要素同士の間隔を「.5rem」にする。 */
+        gap: .5rem;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.market-token .coin-mark」に一致する要素へ、以下の装飾を適用する。 */
+    .market-token .coin-mark {
+        /* 要素の並べ方・表示方法を「none」にする。 */
+        display: none;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.market-token > span > small」に一致する要素へ、以下の装飾を適用する。 */
+    .market-token > span > small {
+        /* 要素の並べ方・表示方法を「none」にする。 */
+        display: none;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.market-token .token-quote」に一致する要素へ、以下の装飾を適用する。 */
+    .market-token .token-quote {
+        /* 外側の余白を「0」にする。 */
+        margin: 0;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.market-token .token-quote small」に一致する要素へ、以下の装飾を適用する。 */
+    .market-token .token-quote small {
+        /* 要素の並べ方・表示方法を「block」にする。 */
+        display: block;
+        /* 文字の大きさを「.875rem」にする。 */
+        font-size: .875rem;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.market-token .token-quote strong」に一致する要素へ、以下の装飾を適用する。 */
+    .market-token .token-quote strong {
+        /* 文字の大きさを「1.125rem」にする。 */
+        font-size: 1.125rem;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 価格データ種別と次回更新までの案内。 */
+    .source-strip {
+        /* 横幅不足時の折り返しを「wrap」にする。 */
+        flex-wrap: wrap;
+        /* 子要素同士の間隔を「.5rem」にする。 */
+        gap: .5rem;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.source-strip p」に一致する要素へ、以下の装飾を適用する。 */
+    .source-strip p {
+        /* 伸び・縮み・基準サイズを「1」にする。 */
+        flex: 1;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.source-strip > span:last-child」に一致する要素へ、以下の装飾を適用する。 */
+    .source-strip > span:last-child {
+        /* 外側余白の左側を「0」にする。 */
+        margin-left: 0;
+        /* 子要素の基準サイズを「100%」にする。 */
+        flex-basis: 100%;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 残り時間と接続状態を表示する。 */
+    .round-timer {
+        /* 要素の並べ方・表示方法を「block」にする。 */
+        display: block;
+        /* 内側の余白を「.5rem .7rem」にする。 */
+        padding: .5rem .7rem;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.round-timer span」に一致する要素へ、以下の装飾を適用する。 */
+    .round-timer span {
+        /* 要素の並べ方・表示方法を「block」にする。 */
+        display: block;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.round-timer strong」に一致する要素へ、以下の装飾を適用する。 */
+    .round-timer strong {
+        /* 文字の大きさを「1.5rem」にする。 */
+        font-size: 1.5rem;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* チャートの表示枠。canvasの再描画はPriceChartが担当する。 */
+    .main-chart {
+        /* 高さを「230px」にする。 */
+        height: 230px;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.chart-caption」に一致する要素へ、以下の装飾を適用する。 */
+    .chart-caption {
+        /* 文字の大きさを「.875rem」にする。 */
+        font-size: .875rem;
+        /* 横幅不足時の折り返しを「wrap」にする。 */
+        flex-wrap: wrap;
+        /* 子要素同士の間隔を「.2rem」にする。 */
+        gap: .2rem;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.chart-title」に一致する要素へ、以下の装飾を適用する。 */
+    .chart-title {
+        /* 子要素同士の間隔を「.5rem」にする。 */
+        gap: .5rem;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「#chart-price」に一致する要素へ、以下の装飾を適用する。 */
+    #chart-price {
+        /* 文字の大きさを「1.5rem」にする。 */
+        font-size: 1.5rem;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 総資産・保有評価額・損益を並べる。 */
+    .portfolio-stats {
+        /* 子要素同士の間隔を「.75rem」にする。 */
+        gap: .75rem;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.portfolio-stats > div」に一致する要素へ、以下の装飾を適用する。 */
+    .portfolio-stats > div {
+        /* 横幅の下限を「110px」にする。 */
+        min-width: 110px;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+    /* 「.portfolio-stats strong」に一致する要素へ、以下の装飾を適用する。 */
+    .portfolio-stats strong {
+        /* 文字の大きさを「1.25rem」にする。 */
+        font-size: 1.25rem;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 動きを減らす設定を選んだ利用者向けに、変化の演出を抑える。 */
+@media (prefers-reduced-motion: reduce) {
+    /* 「*, *::before, *::after」に一致する要素へ、以下の装飾を適用する。 */
+    *, *::before, *::after {
+        /* 表示が切り替わる際の時間と変化を「none !important」にする。 */
+        transition: none !important;
+        /* アニメーションを「none !important」にする。 */
+        animation: none !important;
+    /* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+    }
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}

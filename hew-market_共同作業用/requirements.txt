@@ -1,0 +1,7 @@
+# Pythonで必要な外部ライブラリ。pip install -r requirements.txtでまとめて導入する。
+# Flask：URLとPython処理を結び、HTML生成・セッション・API応答を扱う。
+# python-dotenv：起動時に.envの環境変数を読み込む。
+# 下限以上・上限未満のバージョンを指定している。
+Flask>=3.1,<4.0
+# python-dotenvは.envを読み込む補助ライブラリ。1.0以上かつ2.0未満を導入する。
+python-dotenv>=1.0,<2.0

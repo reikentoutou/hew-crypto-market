@@ -1,0 +1,619 @@
+/* 共通部品の装飾。ボタン、入力欄、パネル、表、案内、注文確認ダイアログを定義する。配置全体はlayout.css、取引専用の配置はtrading.cssが担当する。 */
+/* すべてのボタンの基本形。個別の色は後続のクラスで上書きする。 */
+.button {
+    /* 高さの下限を「44px」にする。 */
+    min-height: 44px;
+    /* 要素の並べ方・表示方法を「inline-flex」にする。 */
+    display: inline-flex;
+    /* 交差方向の子要素のそろえ方を「center」にする。 */
+    align-items: center;
+    /* 主方向の子要素の並べ方を「center」にする。 */
+    justify-content: center;
+    /* 子要素同士の間隔を「.5rem」にする。 */
+    gap: .5rem;
+    /* 枠線を「1px solid transparent」にする。 */
+    border: 1px solid transparent;
+    /* 角丸の大きさを「var(--radius-sm)」にする。 */
+    border-radius: var(--radius-sm);
+    /* 内側の余白を「.7rem 1rem」にする。 */
+    padding: .7rem 1rem;
+    /* 文字の大きさを「.9375rem」にする。 */
+    font-size: .9375rem;
+    /* 文字の太さを「650」にする。 */
+    font-weight: 650;
+    /* 下線などの文字装飾を「none」にする。 */
+    text-decoration: none;
+    /* ポインターの形を「pointer」にする。 */
+    cursor: pointer;
+    /* 表示が切り替わる際の時間と変化を「background var(--transition-fast), border-color var(--transition-fast)」にする。 */
+    transition: background var(--transition-fast), border-color var(--transition-fast);
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.button-primary」に一致する要素へ、以下の装飾を適用する。 */
+.button-primary {
+    /* 背景を「var(--color-primary)」にする。 */
+    background: var(--color-primary);
+    /* 文字の色を「#141827」にする。 */
+    color: #141827;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.button-primary:hover」に一致する要素へ、以下の装飾を適用する。 */
+.button-primary:hover {
+    /* 背景を「var(--color-primary-hover)」にする。 */
+    background: var(--color-primary-hover);
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.button-secondary」に一致する要素へ、以下の装飾を適用する。 */
+.button-secondary {
+    /* 背景を「var(--bg-tertiary)」にする。 */
+    background: var(--bg-tertiary);
+    /* 文字の色を「var(--text-primary)」にする。 */
+    color: var(--text-primary);
+    /* 枠線の色を「var(--border-primary)」にする。 */
+    border-color: var(--border-primary);
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.button-secondary:hover」に一致する要素へ、以下の装飾を適用する。 */
+.button-secondary:hover {
+    /* 背景を「var(--bg-hover)」にする。 */
+    background: var(--bg-hover);
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 購入を緑、売却を赤系にして操作を区別する。色だけでなくボタン文字でも意味を示す。 */
+.button-buy {
+    /* 背景を「var(--color-buy)」にする。 */
+    background: var(--color-buy);
+    /* 文字の色を「#10251e」にする。 */
+    color: #10251e;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.button-sell」に一致する要素へ、以下の装飾を適用する。 */
+.button-sell {
+    /* 背景を「var(--color-sell)」にする。 */
+    background: var(--color-sell);
+    /* 文字の色を「#301820」にする。 */
+    color: #301820;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 操作不可の状態を見た目にも反映する。実際の操作可否はHTML・JavaScript・サーバーでも制御する。 */
+.button:disabled {
+    /* ポインターの形を「not-allowed」にする。 */
+    cursor: not-allowed;
+    /* 不透明度を「.45」にする。 */
+    opacity: .45;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 画面内のまとまりを囲う共通パネル。 */
+.panel {
+    /* 背景を「var(--bg-secondary)」にする。 */
+    background: var(--bg-secondary);
+    /* 枠線を「1px solid var(--border-secondary)」にする。 */
+    border: 1px solid var(--border-secondary);
+    /* 角丸の大きさを「var(--radius-md)」にする。 */
+    border-radius: var(--radius-md);
+    /* 内側の余白を「var(--space-6)」にする。 */
+    padding: var(--space-6);
+    /* 横幅の下限を「0」にする。 */
+    min-width: 0;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.panel-heading」に一致する要素へ、以下の装飾を適用する。 */
+.panel-heading {
+    /* 要素の並べ方・表示方法を「flex」にする。 */
+    display: flex;
+    /* 主方向の子要素の並べ方を「space-between」にする。 */
+    justify-content: space-between;
+    /* 交差方向の子要素のそろえ方を「center」にする。 */
+    align-items: center;
+    /* 子要素同士の間隔を「var(--space-4)」にする。 */
+    gap: var(--space-4);
+    /* 外側余白の下側を「var(--space-4)」にする。 */
+    margin-bottom: var(--space-4);
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.panel-heading h2, .panel-heading p」に一致する要素へ、以下の装飾を適用する。 */
+.panel-heading h2, .panel-heading p {
+    /* 外側の余白を「0」にする。 */
+    margin: 0;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 受付状態や選択銘柄などの短い情報を示す印。 */
+.badge {
+    /* 要素の並べ方・表示方法を「inline-flex」にする。 */
+    display: inline-flex;
+    /* 領域不足時の縮み方を「0」にする。 */
+    flex-shrink: 0;
+    /* 内側の余白を「.25rem .6rem」にする。 */
+    padding: .25rem .6rem;
+    /* 角丸の大きさを「var(--radius-sm)」にする。 */
+    border-radius: var(--radius-sm);
+    /* 背景を「#a4a4ff18」にする。 */
+    background: #a4a4ff18;
+    /* 文字の色を「var(--color-primary)」にする。 */
+    color: var(--color-primary);
+    /* 文字の大きさを「.875rem」にする。 */
+    font-size: .875rem;
+    /* 文字の太さを「600」にする。 */
+    font-weight: 600;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 入力欄のラベルと入力部品の共通設定。 */
+label {
+    /* 要素の並べ方・表示方法を「block」にする。 */
+    display: block;
+    /* 文字の大きさを「.9375rem」にする。 */
+    font-size: .9375rem;
+    /* 文字の太さを「600」にする。 */
+    font-weight: 600;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「input:not([type=radio]), select」に一致する要素へ、以下の装飾を適用する。 */
+input:not([type=radio]), select {
+    /* 横幅を「100%」にする。 */
+    width: 100%;
+    /* 高さの下限を「46px」にする。 */
+    min-height: 46px;
+    /* 枠線を「1px solid var(--border-primary)」にする。 */
+    border: 1px solid var(--border-primary);
+    /* 角丸の大きさを「var(--radius-sm)」にする。 */
+    border-radius: var(--radius-sm);
+    /* 内側の余白を「.75rem」にする。 */
+    padding: .75rem;
+    /* 背景を「var(--bg-primary)」にする。 */
+    background: var(--bg-primary);
+    /* 文字の色を「var(--text-primary)」にする。 */
+    color: var(--text-primary);
+    /* 外側の余白を「.6rem 0」にする。 */
+    margin: .6rem 0;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「input::placeholder」に一致する要素へ、以下の装飾を適用する。 */
+input::placeholder {
+    /* 文字の色を「var(--text-muted)」にする。 */
+    color: var(--text-muted);
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「select」に一致する要素へ、以下の装飾を適用する。 */
+select {
+    /* ブラウザー標準の部品装飾を「none」にする。 */
+    appearance: none;
+    /* 内側余白の右側を「2.4rem」にする。 */
+    padding-right: 2.4rem;
+    /* 背景に使う画像を「url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23a7b4c7' stroke-width='2'/%3E%3C/svg%3E")」にする。 */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23a7b4c7' stroke-width='2'/%3E%3C/svg%3E");
+    /* 背景画像の繰り返し方を「no-repeat」にする。 */
+    background-repeat: no-repeat;
+    /* 背景画像の位置を「right .8rem center」にする。 */
+    background-position: right .8rem center;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* エラーや操作案内の表示。 */
+.alert {
+    /* 内側の余白を「.9rem 1rem」にする。 */
+    padding: .9rem 1rem;
+    /* 枠線を「1px solid #b8853c60」にする。 */
+    border: 1px solid #b8853c60;
+    /* 背景を「#b8853c12」にする。 */
+    background: #b8853c12;
+    /* 文字の色を「#f0cf9b」にする。 */
+    color: #f0cf9b;
+    /* 角丸の大きさを「var(--radius-sm)」にする。 */
+    border-radius: var(--radius-sm);
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.alert-success」に一致する要素へ、以下の装飾を適用する。 */
+.alert-success {
+    /* 枠線の色を「#65d8b13b」にする。 */
+    border-color: #65d8b13b;
+    /* 背景を「#65d8b10d」にする。 */
+    background: #65d8b10d;
+    /* 文字の色を「#9ee5ca」にする。 */
+    color: #9ee5ca;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 登録なし・結果なしなど、表示するデータがないときの案内。 */
+.empty-state {
+    /* 内側の余白を「1.5rem 0」にする。 */
+    padding: 1.5rem 0;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.empty-state strong」に一致する要素へ、以下の装飾を適用する。 */
+.empty-state strong {
+    /* 要素の並べ方・表示方法を「block」にする。 */
+    display: block;
+    /* 外側余白の下側を「.6rem」にする。 */
+    margin-bottom: .6rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.empty-state p」に一致する要素へ、以下の装飾を適用する。 */
+.empty-state p {
+    /* 文字の色を「var(--text-secondary)」にする。 */
+    color: var(--text-secondary);
+    /* 文字の大きさを「.9375rem」にする。 */
+    font-size: .9375rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 表が画面からはみ出す場合に、表の領域だけ横スクロールさせる。 */
+.table-scroll {
+    /* 横にはみ出した部分の扱いを「auto」にする。 */
+    overflow-x: auto;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「table」に一致する要素へ、以下の装飾を適用する。 */
+table {
+    /* 横幅を「100%」にする。 */
+    width: 100%;
+    /* 表の隣接する枠線の扱いを「collapse」にする。 */
+    border-collapse: collapse;
+    /* 文字の大きさを「.9375rem」にする。 */
+    font-size: .9375rem;
+    /* 数字の表示形式を「tabular-nums」にする。 */
+    font-variant-numeric: tabular-nums;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「th, td」に一致する要素へ、以下の装飾を適用する。 */
+th, td {
+    /* 内側の余白を「.9rem .75rem」にする。 */
+    padding: .9rem .75rem;
+    /* 枠線の下側を「1px solid var(--border-secondary)」にする。 */
+    border-bottom: 1px solid var(--border-secondary);
+    /* 文字の横方向のそろえ方を「right」にする。 */
+    text-align: right;
+    /* 空白と改行の扱いを「nowrap」にする。 */
+    white-space: nowrap;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「th:first-child, td:first-child」に一致する要素へ、以下の装飾を適用する。 */
+th:first-child, td:first-child {
+    /* 文字の横方向のそろえ方を「left」にする。 */
+    text-align: left;
+    /* 内側余白の左側を「0」にする。 */
+    padding-left: 0;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「thead th」に一致する要素へ、以下の装飾を適用する。 */
+thead th {
+    /* 文字の色を「var(--text-secondary)」にする。 */
+    color: var(--text-secondary);
+    /* 文字の大きさを「.875rem」にする。 */
+    font-size: .875rem;
+    /* 文字の太さを「500」にする。 */
+    font-weight: 500;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「tbody th」に一致する要素へ、以下の装飾を適用する。 */
+tbody th {
+    /* 文字の色を「var(--text-primary)」にする。 */
+    color: var(--text-primary);
+    /* 文字の太さを「600」にする。 */
+    font-weight: 600;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「tbody tr:last-child th, tbody tr:last-child td」に一致する要素へ、以下の装飾を適用する。 */
+tbody tr:last-child th, tbody tr:last-child td {
+    /* 枠線の下側を「0」にする。 */
+    border-bottom: 0;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.empty-cell」に一致する要素へ、以下の装飾を適用する。 */
+.empty-cell {
+    /* 文字の色を「var(--text-secondary)」にする。 */
+    color: var(--text-secondary);
+    /* 内側の余白を「2rem .5rem」にする。 */
+    padding: 2rem .5rem;
+    /* 文字の横方向のそろえ方を「center !important」にする。 */
+    text-align: center !important;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.actions」に一致する要素へ、以下の装飾を適用する。 */
+.actions {
+    /* 要素の並べ方・表示方法を「flex」にする。 */
+    display: flex;
+    /* 横幅不足時の折り返しを「wrap」にする。 */
+    flex-wrap: wrap;
+    /* 交差方向の子要素のそろえ方を「center」にする。 */
+    align-items: center;
+    /* 子要素同士の間隔を「.75rem」にする。 */
+    gap: .75rem;
+    /* 外側余白の上側を「1.5rem」にする。 */
+    margin-top: 1.5rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.source-label」に一致する要素へ、以下の装飾を適用する。 */
+.source-label {
+    /* 文字の大きさを「.875rem」にする。 */
+    font-size: .875rem;
+    /* 文字の色を「var(--text-secondary)」にする。 */
+    color: var(--text-secondary);
+    /* 外側余白の上側を「1rem」にする。 */
+    margin-top: 1rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* コインの先頭文字を丸印にする。銘柄別クラスで色を分ける。 */
+.coin-mark {
+    /* 伸び・縮み・基準サイズを「0 0 36px」にする。 */
+    flex: 0 0 36px;
+    /* 横幅を「36px」にする。 */
+    width: 36px;
+    /* 高さを「36px」にする。 */
+    height: 36px;
+    /* 角丸の大きさを「50%」にする。 */
+    border-radius: 50%;
+    /* 要素の並べ方・表示方法を「inline-flex」にする。 */
+    display: inline-flex;
+    /* 交差方向の子要素のそろえ方を「center」にする。 */
+    align-items: center;
+    /* 主方向の子要素の並べ方を「center」にする。 */
+    justify-content: center;
+    /* 文字の大きさを「1rem」にする。 */
+    font-size: 1rem;
+    /* 文字の太さを「750」にする。 */
+    font-weight: 750;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.coin-game」に一致する要素へ、以下の装飾を適用する。 */
+.coin-game {
+    /* 文字の色を「var(--color-game)」にする。 */
+    color: var(--color-game);
+    /* 背景を「#a4a4ff1c」にする。 */
+    background: #a4a4ff1c;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.coin-cg」に一致する要素へ、以下の装飾を適用する。 */
+.coin-cg {
+    /* 文字の色を「var(--color-cg)」にする。 */
+    color: var(--color-cg);
+    /* 背景を「#65d8b11c」にする。 */
+    background: #65d8b11c;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.coin-web」に一致する要素へ、以下の装飾を適用する。 */
+.coin-web {
+    /* 文字の色を「var(--color-web)」にする。 */
+    color: var(--color-web);
+    /* 背景を「#efbd711c」にする。 */
+    background: #efbd711c;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 体験の補足説明と注意書きの表示。 */
+.learning-note {
+    /* 要素の並べ方・表示方法を「flex」にする。 */
+    display: flex;
+    /* 交差方向の子要素のそろえ方を「flex-start」にする。 */
+    align-items: flex-start;
+    /* 子要素同士の間隔を「.75rem」にする。 */
+    gap: .75rem;
+    /* 枠線の上側を「1px solid var(--border-secondary)」にする。 */
+    border-top: 1px solid var(--border-secondary);
+    /* 内側余白の上側を「1rem」にする。 */
+    padding-top: 1rem;
+    /* 文字の色を「var(--text-secondary)」にする。 */
+    color: var(--text-secondary);
+    /* 文字の大きさを「.875rem」にする。 */
+    font-size: .875rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.learning-note p」に一致する要素へ、以下の装飾を適用する。 */
+.learning-note p {
+    /* 外側余白の下側を「0」にする。 */
+    margin-bottom: 0;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.note-mark」に一致する要素へ、以下の装飾を適用する。 */
+.note-mark {
+    /* 枠線を「1px solid var(--border-primary)」にする。 */
+    border: 1px solid var(--border-primary);
+    /* 角丸の大きさを「50%」にする。 */
+    border-radius: 50%;
+    /* 横幅を「21px」にする。 */
+    width: 21px;
+    /* 高さを「21px」にする。 */
+    height: 21px;
+    /* 伸び・縮み・基準サイズを「0 0 21px」にする。 */
+    flex: 0 0 21px;
+    /* 要素の並べ方・表示方法を「inline-flex」にする。 */
+    display: inline-flex;
+    /* 交差方向の子要素のそろえ方を「center」にする。 */
+    align-items: center;
+    /* 主方向の子要素の並べ方を「center」にする。 */
+    justify-content: center;
+    /* 文字の色を「var(--color-primary)」にする。 */
+    color: var(--color-primary);
+    /* 文字の太さを「650」にする。 */
+    font-weight: 650;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.guide-list」に一致する要素へ、以下の装飾を適用する。 */
+.guide-list {
+    /* 箇条書きの印を「none」にする。 */
+    list-style: none;
+    /* 内側の余白を「0」にする。 */
+    padding: 0;
+    /* 外側の余白を「0」にする。 */
+    margin: 0;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.guide-list li」に一致する要素へ、以下の装飾を適用する。 */
+.guide-list li {
+    /* 内側の余白を「1rem 0」にする。 */
+    padding: 1rem 0;
+    /* 枠線の下側を「1px solid var(--border-secondary)」にする。 */
+    border-bottom: 1px solid var(--border-secondary);
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.guide-list li:last-child」に一致する要素へ、以下の装飾を適用する。 */
+.guide-list li:last-child {
+    /* 枠線を「0」にする。 */
+    border: 0;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.guide-list p」に一致する要素へ、以下の装飾を適用する。 */
+.guide-list p {
+    /* 文字の色を「var(--text-secondary)」にする。 */
+    color: var(--text-secondary);
+    /* 文字の大きさを「.9375rem」にする。 */
+    font-size: .9375rem;
+    /* 外側の余白を「.35rem 0 0」にする。 */
+    margin: .35rem 0 0;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* JavaScriptが一時通知を差し込む領域。通常の配置から独立して表示する。 */
+.toast-region {
+    /* 配置位置の基準を「fixed」にする。 */
+    position: fixed;
+    /* 右端からの距離を「1.5rem」にする。 */
+    right: 1.5rem;
+    /* 下端からの距離を「1.5rem」にする。 */
+    bottom: 1.5rem;
+    /* 重なりの順序を「20」にする。 */
+    z-index: 20;
+    /* 横幅の上限を「min(420px, calc(100vw - 2rem))」にする。 */
+    max-width: min(420px, calc(100vw - 2rem));
+    /* ポインター操作を受けるかを「none」にする。 */
+    pointer-events: none;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.toast」に一致する要素へ、以下の装飾を適用する。 */
+.toast {
+    /* 内側の余白を「1rem 1.2rem」にする。 */
+    padding: 1rem 1.2rem;
+    /* 背景を「#253445」にする。 */
+    background: #253445;
+    /* 枠線を「1px solid #65798f」にする。 */
+    border: 1px solid #65798f;
+    /* 角丸の大きさを「var(--radius-md)」にする。 */
+    border-radius: var(--radius-md);
+    /* 要素の影を「0 10px 35px #0005」にする。 */
+    box-shadow: 0 10px 35px #0005;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 注文確認のダイアログ。幅を制限し、狭い画面でも収める。 */
+.order-dialog {
+    /* 内側の余白を「1.7rem」にする。 */
+    padding: 1.7rem;
+    /* 横幅を「min(500px, calc(100vw - 2rem))」にする。 */
+    width: min(500px, calc(100vw - 2rem));
+    /* 高さの上限を「calc(100vh - 3rem)」にする。 */
+    max-height: calc(100vh - 3rem);
+    /* はみ出した部分の扱いを「auto」にする。 */
+    overflow: auto;
+    /* 枠線を「1px solid var(--border-primary)」にする。 */
+    border: 1px solid var(--border-primary);
+    /* 角丸の大きさを「var(--radius-lg)」にする。 */
+    border-radius: var(--radius-lg);
+    /* 文字の色を「var(--text-primary)」にする。 */
+    color: var(--text-primary);
+    /* 背景を「var(--bg-secondary)」にする。 */
+    background: var(--bg-secondary);
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* ダイアログ表示中に背後の画面を暗くし、確認中であることを示す。 */
+.order-dialog::backdrop {
+    /* 背景を「#05080dc9」にする。 */
+    background: #05080dc9;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 見積もりの項目名と値をそろえる。 */
+.quote-details {
+    /* 外側の余白を「0」にする。 */
+    margin: 0;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.quote-details div」に一致する要素へ、以下の装飾を適用する。 */
+.quote-details div {
+    /* 要素の並べ方・表示方法を「flex」にする。 */
+    display: flex;
+    /* 交差方向の子要素のそろえ方を「center」にする。 */
+    align-items: center;
+    /* 主方向の子要素の並べ方を「space-between」にする。 */
+    justify-content: space-between;
+    /* 子要素同士の間隔を「1rem」にする。 */
+    gap: 1rem;
+    /* 内側の余白を「.8rem 0」にする。 */
+    padding: .8rem 0;
+    /* 枠線の下側を「1px solid var(--border-secondary)」にする。 */
+    border-bottom: 1px solid var(--border-secondary);
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.quote-details dt」に一致する要素へ、以下の装飾を適用する。 */
+.quote-details dt {
+    /* 文字の色を「var(--text-secondary)」にする。 */
+    color: var(--text-secondary);
+    /* 文字の大きさを「.9375rem」にする。 */
+    font-size: .9375rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.quote-details dd」に一致する要素へ、以下の装飾を適用する。 */
+.quote-details dd {
+    /* 外側の余白を「0」にする。 */
+    margin: 0;
+    /* 数字の表示形式を「tabular-nums」にする。 */
+    font-variant-numeric: tabular-nums;
+    /* 文字の横方向のそろえ方を「right」にする。 */
+    text-align: right;
+    /* 長い単語の折り返し方を「anywhere」にする。 */
+    overflow-wrap: anywhere;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}
+
+/* 「.dialog-actions」に一致する要素へ、以下の装飾を適用する。 */
+.dialog-actions {
+    /* 要素の並べ方・表示方法を「flex」にする。 */
+    display: flex;
+    /* 主方向の子要素の並べ方を「flex-end」にする。 */
+    justify-content: flex-end;
+    /* 子要素同士の間隔を「.75rem」にする。 */
+    gap: .75rem;
+    /* 外側余白の上側を「1.5rem」にする。 */
+    margin-top: 1.5rem;
+/* この装飾、画面幅条件、またはアニメーション段階の指定をここで閉じる。 */
+}

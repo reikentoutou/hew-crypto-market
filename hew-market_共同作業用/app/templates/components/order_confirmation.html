@@ -1,0 +1,67 @@
+{# trade.htmlにincludeする注文確認ダイアログ。QuickTradeWidgetが見積もり結果を各idへ入れ、確定ボタンで初めて売買を送信する。ここには価格計算を置かない。 #}
+{# ブラウザー標準のダイアログ。QuickTradeWidgetがshowModalとcloseで開閉する。 #}
+<dialog id="order-dialog" class="order-dialog" aria-labelledby="confirm-title">
+    {# 関連する表示をまとめ、配置や更新の単位にする。「panel-heading」はCSSの装飾やJavaScriptから参照する目印。 #}
+    <div class="panel-heading">
+        {# 内容のまとまりの見出し。「confirm-title」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <h2 id="confirm-title">取引内容の確認</h2>
+        {# 行内の文字や値を装飾・更新するための範囲。「quote-side」はCSSの装飾やJavaScriptから参照する目印。 #}
+        <span id="quote-side" class="badge">購入</span>
+    {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+    </div>
+    {# 見積もりAPIが返した銘柄・価格・数量・残高を表示する。画面だけで見積もり計算はしない。 #}
+    <dl class="quote-details">
+        {# 関連する表示をまとめ、配置や更新の単位にする。 #}
+        <div>
+            {# 説明する項目名。 #}
+            <dt>コイン</dt>
+            {# 項目に対応する値。「quote-symbol」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <dd id="quote-symbol">—</dd>
+        {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </div>
+        {# 関連する表示をまとめ、配置や更新の単位にする。 #}
+        <div>
+            {# 説明する項目名。 #}
+            <dt>取引額</dt>
+            {# 項目に対応する値。「quote-amount」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <dd id="quote-amount">—</dd>
+        {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </div>
+        {# 関連する表示をまとめ、配置や更新の単位にする。 #}
+        <div>
+            {# 説明する項目名。 #}
+            <dt>成立予定価格</dt>
+            {# 項目に対応する値。「quote-price」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <dd id="quote-price">—</dd>
+        {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </div>
+        {# 関連する表示をまとめ、配置や更新の単位にする。 #}
+        <div>
+            {# 説明する項目名。 #}
+            <dt>数量</dt>
+            {# 項目に対応する値。「quote-quantity」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <dd id="quote-quantity">—</dd>
+        {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </div>
+        {# 関連する表示をまとめ、配置や更新の単位にする。 #}
+        <div>
+            {# 説明する項目名。 #}
+            <dt>取引後の残高</dt>
+            {# 項目に対応する値。「quote-balance」はCSSの装飾やJavaScriptから参照する目印。 #}
+            <dd id="quote-balance">—</dd>
+        {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+        </div>
+    {# 「dl」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+    </dl>
+    {# 説明や案内の文章。「field-help」はCSSの装飾やJavaScriptから参照する目印。 #}
+    <p class="field-help">サーバーで計算した数量です。価格が切り替わると、この内容では注文できません。小数第8位で端数調整します。</p>
+    {# 戻る操作は確定せず閉じる。取引ボタンは保存済みの見積もりを送信する。 #}
+    <div class="dialog-actions">
+        {# クリックやキーボードで実行する操作。「cancel-order」はCSSの装飾やJavaScriptから参照する目印。typeがsubmitならフォーム送信、buttonならJavaScriptなどの操作に使う。 #}
+        <button class="button button-secondary" id="cancel-order" type="button">戻る</button>
+        {# クリックやキーボードで実行する操作。「submit-order」はCSSの装飾やJavaScriptから参照する目印。typeがsubmitならフォーム送信、buttonならJavaScriptなどの操作に使う。 #}
+        <button class="button button-primary" id="submit-order" type="button">この内容で取引する</button>
+    {# 「div」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+    </div>
+{# 「dialog」の表示範囲をここで閉じる。内側の要素は、対応する開始タグに属する。 #}
+</dialog>
