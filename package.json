@@ -1,0 +1,40 @@
+{
+  "name": "hew-crypto-market",
+  "private": true,
+  "version": "0.7.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "scripts": {
+    "dev": "vite --port 5173 --strictPort",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json && tsc --noEmit -p amplify/tsconfig.json",
+    "build": "npm run typecheck && vite build",
+    "test": "tsx --test tests/*.test.ts",
+    "sandbox": "ampx sandbox"
+  },
+  "dependencies": {
+    "@aws-sdk/client-cognito-identity-provider": "^3.1000.0",
+    "@aws-sdk/client-dynamodb": "^3.1000.0",
+    "@aws-sdk/client-lambda": "^3.1185.0",
+    "@aws-sdk/lib-dynamodb": "^3.1000.0",
+    "oidc-client-ts": "^3.3.0",
+    "vue": "^3.5.0",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@aws-amplify/backend": "^1.25.0",
+    "@aws-amplify/backend-cli": "^1.10.0",
+    "@aws-sdk/util-dynamodb": "^3.996.9",
+    "@types/aws-lambda": "^8.10.0",
+    "@types/node": "^22.0.0",
+    "@vitejs/plugin-vue": "^6.0.0",
+    "aws-cdk-lib": "^2.266.0",
+    "constructs": "^10.0.0",
+    "esbuild": "^0.28.0",
+    "tsx": "^4.0.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.0.0",
+    "vue-tsc": "^3.0.0"
+  }
+}

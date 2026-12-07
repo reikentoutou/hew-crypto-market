@@ -1,0 +1,128 @@
+{
+  "head": {
+    "pk": "MARKET",
+    "sk": "HEAD#ISSUE3",
+    "pricingModel": "history-flow-v3",
+    "opened": 0,
+    "last": 0,
+    "version": 1,
+    "seq": 1,
+    "pools": {
+      "GAME": {
+        "cashAtoms": "604403263632000",
+        "netAtoms": "0",
+        "revision": 0
+      },
+      "CG": {
+        "cashAtoms": "570543651998250",
+        "netAtoms": "0",
+        "revision": 0
+      },
+      "MUSIC": {
+        "cashAtoms": "1208386480750004",
+        "netAtoms": "-4001334222",
+        "revision": 1
+      },
+      "CAR": {
+        "cashAtoms": "1125135317670000",
+        "netAtoms": "0",
+        "revision": 0
+      },
+      "AI": {
+        "cashAtoms": "739279315727400",
+        "netAtoms": "0",
+        "revision": 0
+      },
+      "WEB": {
+        "cashAtoms": "556590774621000",
+        "netAtoms": "0",
+        "revision": 0
+      },
+      "IT_ADV": {
+        "cashAtoms": "848967863940000",
+        "netAtoms": "0",
+        "revision": 0
+      }
+    },
+    "flowHistory": [
+      {
+        "minute": 0,
+        "flows": {
+          "GAME": "0",
+          "CG": "0",
+          "MUSIC": "-4001334222",
+          "CAR": "0",
+          "AI": "0",
+          "WEB": "0",
+          "IT_ADV": "0"
+        }
+      }
+    ],
+    "revisions": {
+      "GAME": 0,
+      "CG": 0,
+      "MUSIC": 1,
+      "CAR": 0,
+      "AI": 0,
+      "WEB": 0,
+      "IT_ADV": 0,
+      "ALL_INDEX": 1,
+      "IT_INDEX": 0
+    },
+    "margin": {
+      "riskCashAtoms": "10000000000000",
+      "riskReservedAtoms": "26795380199",
+      "financeCashAtoms": "10000000000000",
+      "borrowed": {
+        "MUSIC": "4001334222"
+      }
+    }
+  },
+  "account": {
+    "pk": "ACCOUNTS#ISSUE3",
+    "sk": "alice",
+    "nickname": "A",
+    "joined": 0,
+    "initial": 1000,
+    "cash": 900,
+    "count": 1,
+    "benchmark": "10000000000",
+    "positions": {},
+    "recent": [],
+    "marginPositions": {
+      "ed2a4664-35e8-4ca2-aef9-a2eafa456ffc": {
+        "id": "ed2a4664-35e8-4ca2-aef9-a2eafa456ffc",
+        "symbol": "MUSIC",
+        "direction": "short",
+        "leverage": 2,
+        "opened": 0,
+        "quantityAtoms": "4001334222",
+        "entryAtoms": "19999999996",
+        "collateralAtoms": "10000000000",
+        "financeAtoms": "0",
+        "riskAtoms": "26795380199"
+      }
+    },
+    "marginRealized": {},
+    "marginVersion": 1,
+    "cashAtoms": "90000000000",
+    "marginHistory": [
+      {
+        "request_id": "ed2a4664-35e8-4ca2-aef9-a2eafa456ffc",
+        "position_id": "ed2a4664-35e8-4ca2-aef9-a2eafa456ffc",
+        "symbol": "MUSIC",
+        "action": "open",
+        "direction": "short",
+        "leverage": 2,
+        "collateral": "100.00000000",
+        "quantity": "40.01334222",
+        "price": "4.99833277",
+        "settled_amount": "199.99999996",
+        "realized_pnl": "0.00000000",
+        "returned_collateral": "0.00000000",
+        "reason": "manual",
+        "executed_at": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+version: 1
+backend:
+  phases:
+    build:
+      commands:
+        - nvm install 22
+        - npm ci --cache .npm
+        - python3 -m venv /tmp/hew-build-tools
+        - /tmp/hew-build-tools/bin/python -m pip install uv==0.11.28
+        - /tmp/hew-build-tools/bin/uv run --python 3.12 scripts/build_replay.py --cache /tmp/hew-replay-2024
+        - npm test
+        - npx ampx pipeline-deploy --branch "$AWS_BRANCH" --app-id "$AWS_APP_ID"
+frontend:
+  phases:
+    build:
+      commands:
+        - nvm use 22
+        - npm run build
+  artifacts:
+    baseDirectory: dist
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - .npm/**/*

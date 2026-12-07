@@ -1,0 +1,10 @@
+/node_modules/
+/dist/
+/.amplify/
+/amplify_outputs*.json
+.env
+.env.*
+!.env.example
+/.npm/
+/amplify/functions/market/data/replay-2024.json
+*.tsbuildinfo

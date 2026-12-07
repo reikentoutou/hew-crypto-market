@@ -35,7 +35,7 @@ The purpose of this project is to allow visitors to experience, within a short p
 
 ### 2.5 Supported platform
 
-Web browser (accessible only through the on-campus network and not publicly available outside the school)
+Web browser
 
 ---
 
@@ -92,8 +92,8 @@ Web browser (accessible only through the on-campus network and not publicly avai
 
 | # | Category | Content |
 |---|---|---|
-| 1 | Access scope | The system is published only within the on-campus network and is not made publicly available outside the school. |
-| 2 | Security | The system must collect only the minimum amount of user information required. Access must be restricted to the on-campus network. |
+| 1 | Access scope | Campus-only access is deferred and is outside the scope of implementation and acceptance for this release. |
+| 2 | Security | The system must collect only the minimum amount of user information required. |
 | 3 | Response speed | The system must reflect user actions on the screen within a few seconds, even when multiple visitors access the system concurrently. |
 | 4 | Availability | The system must operate continuously and reliably throughout the exhibition period. An error caused by one visitor's actions must not affect other visitors. |
 | 5 | Usability | The user interface must be intuitive and easy to understand, even for visitors with no prior knowledge of cryptocurrency or investing. |
@@ -103,7 +103,6 @@ Web browser (accessible only through the on-campus network and not publicly avai
 ## 7. Constraints and assumptions
 
 - The event runs for 2–3 days. The market is not reset during this period; it is stopped on the final day, and the final ranking is announced.
-- The system is published only within the on-campus network and is not made publicly available outside the school.
 - Visitors will register a nickname and access the service using their own smartphones.
 - Development and operation are handled by a team of 5 members.
 

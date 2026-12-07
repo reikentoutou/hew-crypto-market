@@ -7,7 +7,7 @@
 
 ## 1. System Architecture
 
-The system is implemented as a web application (no blockchain is used). Visitors access the server (database) from their own smartphones over the on-campus network.
+The system is implemented as a web application (no blockchain is used). Visitors access the server (database) from their own smartphones.
 * No large-screen display is used.
 
 ```mermaid
@@ -20,8 +20,6 @@ flowchart LR
     D -- Latest price and asset data --> S
     S -- Screen display --> A
 ```
-
-The system is published only within the on-campus network and is not made available to the public outside the school.
 
 ---
 
@@ -236,7 +234,7 @@ The market runs continuously throughout the event period (2–3 days) and is not
 
 | Category | Design Approach |
 |---|---|
-| Access scope | The system is accessible only within the on-campus network; connections from outside the school are not accepted. |
+| Access scope | Campus-only access is deferred and is outside the scope of implementation and acceptance for this release. |
 | Performance | The system is designed for concurrent access; price updates are handled as lightweight, per-token operations. Visitor-facing response time is prioritized. |
 | Availability | Each request is handled with its own exception handling so that one visitor's operation error does not affect other visitors. The system runs continuously throughout the event. |
 | Environment constraints | Network traffic is kept to a minimum (mainly numeric data such as prices and balances) to account for on-campus Wi-Fi bandwidth. Images and other heavy assets are not used. |
