@@ -173,6 +173,11 @@ export interface Portfolio extends MarketSnapshot {
   joined_at: number
   initial_balance: number
   balance: number
+  mark_total: string
+  mark_profit: string
+  mark_return_pct: string
+  mark_spot_value: string
+  mark_margin_equity: string
   total: string
   token_value: string
   profit: string
@@ -189,4 +194,5 @@ export interface Rank {
   total: string
   profit: string
   return_pct: string
+  mark_return_pct: string
 }

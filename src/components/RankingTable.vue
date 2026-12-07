@@ -17,14 +17,14 @@ defineProps<{ rows: Rank[] }>()
       <span role="columnheader" aria-sort="descending">
         清算評価額 <small>HEWCoin</small>
       </span>
-      <span role="columnheader" aria-label="参加時からの収益率">収益率</span>
+      <span role="columnheader" aria-label="時価収益率（参加時から）">時価収益率</span>
     </div>
     <div class="table-row" role="row" v-for="(row, i) in rows" :key="i">
       <b class="rank-num" role="cell">{{ row.rank }}</b>
       <strong role="cell">{{ row.nickname }}</strong>
       <b role="cell">{{ quantity(row.total) }}</b>
-      <span role="cell" :class="trend(row.return_pct)">
-        {{ percent(row.return_pct) }}
+      <span role="cell" :class="trend(row.mark_return_pct ?? 0)">
+        {{ row.mark_return_pct == null ? '—' : percent(row.mark_return_pct) }}
       </span>
     </div>
   </div>

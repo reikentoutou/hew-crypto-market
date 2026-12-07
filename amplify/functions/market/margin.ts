@@ -118,6 +118,10 @@ function exposureCash(lot: MarginLot, settlement: bigint) {
     lot.direction === 'long' ? settlement - BigInt(lot.entryAtoms) : BigInt(lot.entryAtoms) - settlement
   return BigInt(lot.collateralAtoms) + change
 }
+export function markedMarginEquity(lot: MarginLot, price: bigint) {
+  const notional = (price * BigInt(lot.quantityAtoms)) / scale
+  return positive(exposureCash(lot, notional))
+}
 function settlementAt(
   lot: MarginLot,
   head: Head,

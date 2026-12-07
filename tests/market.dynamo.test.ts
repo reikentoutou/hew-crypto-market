@@ -111,18 +111,26 @@ test(
       assert.equal((await lastBar('GAME', start + 4)).volume, 0)
 
       const early = await market.ranks(start + 4, true)
-      assert.equal(early.rankings.find((r) => r.nickname === 'アリス')!.total, a.state.total)
+      // Alice's buy raises the quoted index. Bob's cash still has the higher liquidation value.
+      const [bob, alice] = early.rankings
+      assert.deepEqual(early.rankings.map((r) => [r.rank, r.nickname]), [[1, 'ボブ'], [2, 'アリス']])
+      assert.ok(stockAtoms(bob.total) > stockAtoms(alice.total))
+      assert.equal(alice.total, a.state.total)
+      assert.equal(alice.return_pct, a.state.return_pct)
+      assert.equal(alice.mark_return_pct, a.state.mark_return_pct)
+      assert.ok(stockAtoms(alice.mark_return_pct) > stockAtoms(bob.mark_return_pct))
       const stale = order('ALL_INDEX'),
         staleQ = await market.quote(id, stale, start + 55)
       await assert.rejects(market.trade(id, { ...stale, step: staleQ.step }, start + 61), {
         code: 'price_changed',
       })
-      const late = await market.ranks(start + 121, true)
+      const late = await market.ranks(start + 121)
       assert.equal(late.as_of, start + 121)
-      assert.equal(
-        late.rankings.find((r) => r.nickname === 'アリス')!.total,
-        (await market.state(id, start + 121)).total,
-      )
+      const lateAlice = late.rankings.find((r) => r.nickname === 'アリス')!
+      const latePortfolio = await market.state(id, start + 121)
+      assert.equal(lateAlice.total, latePortfolio.total)
+      assert.equal(lateAlice.mark_return_pct, latePortfolio.mark_return_pct)
+      assert.ok(stockAtoms(lateAlice.mark_return_pct) < 0n)
       for (const interval of [1, 3, 5]) {
         const bars = await market.candles('IT_INDEX', interval, start + 121)
         assert.equal(

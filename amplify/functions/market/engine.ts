@@ -1,4 +1,4 @@
-import { marginViews, type MarginLot, type MarginBook } from './margin'
+import { markedMarginEquity, marginViews, type MarginLot, type MarginBook } from './margin'
 import type { MarginFill } from '../../../shared/margin'
 import {
   indices,
@@ -504,19 +504,41 @@ export function valuation(account: Account, head: Head, now: number) {
     pct: returns(total, initial),
   }
 }
+export function markedValuation(account: Account, prices: Record<MarketSymbol, bigint>) {
+  const positionValue = (symbol: MarketSymbol) =>
+    (prices[symbol] * BigInt(account.positions[symbol]?.atoms ?? '0')) / scale
+  const spot = allSymbols.reduce((sum, symbol) => sum + positionValue(symbol), 0n)
+  const marginEquity = Object.values(account.marginPositions ?? {}).reduce(
+    (sum, lot) => sum + markedMarginEquity(lot, prices[lot.symbol]),
+    0n,
+  )
+  const cash = wallet(account)
+  const total = cash + spot + marginEquity
+  const initial = BigInt(account.initial) * scale
+  return {
+    cash,
+    positionValue,
+    spot,
+    marginEquity,
+    total,
+    profit: total - initial,
+    pct: returns(total, initial),
+  }
+}
 export function portfolio(head: Head, account: Account, now: number): Portfolio {
   const market = snapshot(head, now),
     v = valuation(account, head, now)
+  const prices = levelsAt(head, now)
+  const marked = markedValuation(account, prices)
   function position(row: MarketRow): Position {
     const holding = account.positions[row.symbol] ?? emptyHolding
     const quantity = BigInt(holding.atoms)
-    const price = stockAtoms(row.price)
-    const mark = (price * quantity) / scale
+    const mark = marked.positionValue(row.symbol)
     const cost = quantity ? holdingCost(holding) : null
     return {
       ...row,
       ...v.positions[row.symbol],
-      change_amount: fixed(price - opening(row.symbol)),
+      change_amount: fixed(prices[row.symbol] - opening(row.symbol)),
       average_cost: cost === null ? null : fixed((cost * scale) / quantity),
       unrealized_profit: cost === null ? null : fixed(mark - cost),
       unrealized_return_pct: cost ? returns(mark, cost) : null,
@@ -530,13 +552,18 @@ export function portfolio(head: Head, account: Account, now: number): Portfolio 
     entry_id: account.sk,
     nickname: account.nickname,
     joined_at: account.joined,
-    balance: numeric(wallet(account)),
+    balance: numeric(marked.cash),
     initial_balance: account.initial,
+    mark_total: fixed(marked.total),
+    mark_profit: fixed(marked.profit),
+    mark_return_pct: marked.pct,
+    mark_spot_value: fixed(marked.spot),
+    mark_margin_equity: fixed(marked.marginEquity),
     token_value: fixed(v.invested),
     total: fixed(v.total),
     profit: v.profit,
     return_pct: v.pct,
-    benchmark_return_pct: returns(levelsAt(head, now).ALL_INDEX, BigInt(account.benchmark)),
+    benchmark_return_pct: returns(prices.ALL_INDEX, BigInt(account.benchmark)),
     margin_positions: v.margin.positions,
     margin_history: account.marginHistory ?? [],
     margin_collateral: fixed(v.margin.collateral),

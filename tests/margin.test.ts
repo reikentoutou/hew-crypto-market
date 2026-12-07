@@ -90,6 +90,11 @@ test('one isolated deposit, pre-funded finance and actual-price settlement at bo
     assert.ok(stockAtoms(r.fills[0].settled_amount) <= BigInt(100 * leverage) * scale)
     const debit = BigInt(lot.entryAtoms)
     const q = BigInt(lot.quantityAtoms)
+    const price = stockAtoms(s.tokens.find((row) => row.symbol === 'GAME')!.price)
+    const markedEquity = 100n * scale + price * q / scale - debit
+    assert.equal(stockAtoms(s.mark_margin_equity), markedEquity)
+    assert.equal(stockAtoms(s.mark_total), 900n * scale + markedEquity)
+    assert.equal(stockAtoms(s.mark_profit), markedEquity - 100n * scale)
     assert.equal(BigInt(r.legs[0].nextHead.pools.GAME.netAtoms), q)
     assert.equal(r.legs[0].volumes.GAME, debit)
     assert.equal(stockAtoms(s.margin_positions[0].frozen_proceeds), 0n)
@@ -109,6 +114,16 @@ test('short squeeze is funded from the reserved insurance and can never charge t
   const { head, account } = existingShort()
   const original = account.marginHistory![0]
   const triggerTime = 90583 * 60 // 2024 tape MUSIC high, more than doubles from opening
+  const initial = portfolio(head, account, 0)
+  const lot = account.marginPositions![original.position_id]
+  const shortLiability = stockAtoms(initial.tokens.find((row) => row.symbol === 'MUSIC')!.price)
+    * BigInt(lot.quantityAtoms) / scale
+  const shortEquity = BigInt(lot.collateralAtoms) + BigInt(lot.entryAtoms) - shortLiability
+  assert.equal(stockAtoms(initial.mark_margin_equity), shortEquity)
+  assert.equal(stockAtoms(initial.mark_total), 900n * scale + shortEquity)
+  const squeezed = portfolio(head, account, triggerTime)
+  assert.equal(squeezed.mark_margin_equity, '0.00000000')
+  assert.equal(squeezed.mark_total, '900.00000000')
   assert.deepEqual(breachedPositions(head, account, triggerTime), [original.position_id])
   const closing = executeMargin(head, account, close(original.position_id), undefined, triggerTime, 'forced')
   const before = head.margin!,

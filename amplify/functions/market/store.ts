@@ -33,6 +33,7 @@ import {
   netFlows,
   replayMinute,
   quoteStep,
+  markedValuation,
   MarketError,
   marketStatus,
   pricingModel,
@@ -777,6 +778,7 @@ export class DynamoMarket {
       const rows = await this.range(ACCOUNTS_PK)
       const check = await this.get(marketKey)
       if (check?.version !== head.version) continue
+      const prices = levelsAt(head, now)
       const valued = (rows as Account[])
         .filter((a) => a.sk !== operatorId)
         .map((a) => ({ a, v: valuation(a, head, now) }))
@@ -800,6 +802,7 @@ export class DynamoMarket {
           total: fixed(v.total),
           profit: v.profit,
           return_pct: v.pct,
+          mark_return_pct: markedValuation(a, prices).pct,
           coin_profits: v.coinProfits,
         }
       })

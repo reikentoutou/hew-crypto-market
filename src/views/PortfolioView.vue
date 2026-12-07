@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import MarginDesk from '../components/MarginDesk.vue'
 import MarginHistory from '../components/MarginHistory.vue'
+import PortfolioValuation from '../components/PortfolioValuation.vue'
 import SpotHoldings from '../components/SpotHoldings.vue'
 import { marginActionLabel } from '../composables/marginLabels'
 import { signedIn } from '../auth'
@@ -12,9 +13,7 @@ import {
   message,
   marketName,
   positionUnit,
-  percent,
   quantity,
-  trend,
 } from '../composables/presentation'
 import { usePortfolio } from '../composables/usePortfolio'
 import { api } from '../api'
@@ -84,34 +83,7 @@ function onJoined(value: Portfolio) {
       <button class="text-button" @click="query.refresh">再読み込み</button>
     </p>
     <template v-if="state">
-      <section class="panel asset-summary">
-        <h2>{{ closed ? '最終清算評価額' : '清算評価額' }}</h2>
-        <div class="spot">
-          <strong>{{ quantity(state.total) }}</strong>
-          <span>HEWCoin</span>
-        </div>
-        <dl class="asset-metrics">
-          <div>
-            <dt>利用可能現金</dt>
-            <dd>{{ quantity(state.balance) }}</dd>
-          </div>
-          <div>
-            <dt>現物評価額</dt>
-            <dd>{{ quantity(state.token_value) }}</dd>
-          </div>
-          <div>
-            <dt>信用建玉評価額</dt>
-            <dd>{{ quantity(state.margin_equity ?? 0) }}</dd>
-          </div>
-          <div>
-            <dt>損益</dt>
-            <dd :class="trend(state.profit)">
-              {{ Number(state.profit) > 0 ? '+' : ''
-              }}{{ quantity(state.profit) }}
-            </dd>
-          </div>
-        </dl>
-      </section>
+      <PortfolioValuation :account="state" />
       <section class="panel">
         <div class="tabs" role="group" aria-label="資産の表示切替">
           <button
@@ -147,7 +119,7 @@ function onJoined(value: Portfolio) {
               <dd>{{ quantity(state.margin_collateral ?? 0) }}</dd>
             </div>
             <div>
-              <dt>信用評価損益</dt>
+              <dt>信用建玉の清算時損益</dt>
               <dd>{{ quantity(state.margin_unrealized_pnl ?? 0) }}</dd>
             </div>
           </dl>
@@ -205,23 +177,6 @@ function onJoined(value: Portfolio) {
             </article>
           </div>
         </template>
-      </section>
-      <section class="panel benchmark">
-        <div class="panel-top"><h2>参加時からの収益率</h2></div>
-        <div class="comparison">
-          <div>
-            <small>資産</small>
-            <strong :class="trend(state.return_pct)">
-              {{ percent(state.return_pct) }}
-            </strong>
-          </div>
-          <div>
-            <small>全学部指数</small>
-            <strong :class="trend(state.benchmark_return_pct)">
-              {{ percent(state.benchmark_return_pct) }}
-            </strong>
-          </div>
-        </div>
       </section>
     </template>
     <p v-else-if="!query.error.value" class="notice" role="status">

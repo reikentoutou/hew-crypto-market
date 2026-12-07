@@ -110,7 +110,10 @@ test(
       assert.equal(a.state.margin_positions.length, 1)
       assert.equal(a.state.balance, 900)
       assert.equal(a.state.tokens.find((t) => t.symbol === 'AI')!.quantity, '0.00000000')
-      assert.equal((await m.ranks(start + 2)).rankings[0].total, a.state.total)
+      const ranked = (await m.ranks(start + 2)).rankings[0]
+      assert.equal(ranked.total, a.state.total)
+      assert.equal(ranked.mark_return_pct, a.state.mark_return_pct)
+      assert.notEqual(ranked.mark_return_pct, a.state.return_pct)
       assert.ok(await get({ pk: marginMembers, sk: id }))
       const opened = (await getHead()).margin!
       assert.ok(BigInt(opened.financeCashAtoms) > 0n)

@@ -202,8 +202,7 @@ small {
 .spot-change small,
 .line-items dt,
 .foot,
-.asset-metrics dt,
-.comparison small {
+.asset-metrics dt {
   color: var(--muted);
 }
 .subtle,
@@ -762,38 +761,22 @@ small {
   border: 1px solid #a8afb6;
   border-radius: 6px;
 }
-.asset-metrics,
-.comparison {
+.asset-metrics {
   display: grid;
   gap: 12px;
   margin-top: 15px;
   font-variant-numeric: tabular-nums;
-}
-.asset-metrics {
   grid-template-columns: repeat(3, 1fr);
   border-top: 1px solid var(--rule);
   padding-top: 13px;
 }
-.asset-metrics dt,
-.comparison small {
+.asset-metrics dt {
   font-size: 0.76rem;
 }
 .asset-metrics dd {
   margin-top: 5px;
   font-size: 1.05rem;
   font-weight: 700;
-}
-.comparison {
-  grid-template-columns: repeat(2, 1fr);
-}
-.comparison strong {
-  display: block;
-  margin-top: 5px;
-  font-size: 1.35rem;
-}
-.comparison > div + div {
-  padding-left: 16px;
-  border-left: 1px solid var(--rule);
 }
 .table-row {
   display: grid;
@@ -1080,18 +1063,10 @@ small {
   flex-wrap: wrap;
 }
 
-.asset-summary .asset-metrics {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
 .margin-values dd small {
   color: var(--muted);
   font-size: 0.72rem;
   font-weight: 500;
-}
-@media (max-width: 680px) {
-  .asset-summary .asset-metrics {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 @media (max-width: 400px) {
   .margin-values {

@@ -145,11 +145,31 @@ test('portfolio liquidates overlapping index and direct exposures on each compon
     shouldReceive,
   )
   assert.equal(state.total, fixed(v.total))
+  const marked = [...state.tokens, ...state.indices].reduce(
+    (sum, row) => sum + (stockAtoms(row.quantity) * stockAtoms(row.price)) / scale,
+    0n,
+  )
+  const markedTotal = BigInt(a.cashAtoms!) + marked
+  assert.equal(state.mark_spot_value, fixed(marked))
+  assert.equal(state.mark_margin_equity, '0.00000000')
+  assert.equal(state.mark_total, fixed(markedTotal))
+  assert.equal(state.mark_profit, fixed(markedTotal - 1000n * scale))
+  assert.equal(state.mark_return_pct, fixed((markedTotal - 1000n * scale) * 100n / 1000n))
+  assert.ok(stockAtoms(state.mark_total) > stockAtoms(state.total))
   assert.ok(state.indices.every((i) => stockAtoms(i.quantity) > 0n))
   // Cash and quantities stay unchanged as all current marked legs reprice at another minute.
   const before = JSON.stringify(a)
   valuation(a, h, 120)
   assert.equal(JSON.stringify(a), before)
+})
+test('mark P&L includes realized cash gains and uses contributed principal', () => {
+  const a = { ...account(), initial: 11_000, cash: 11_125 }
+  const p = portfolio(newHead(0), a, 0)
+  assert.equal(p.mark_total, '11125.00000000')
+  assert.equal(p.mark_total, p.total)
+  assert.equal(p.mark_spot_value, '0.00000000')
+  assert.equal(p.mark_profit, '125.00000000')
+  assert.equal(p.mark_return_pct, '1.13636363')
 })
 test('spot cost follows moving-average fills, survives partial sales, and resets after closing', () => {
   const fill = (side: 'buy' | 'sell', quantity: string, settled_amount: string): Fill => ({
