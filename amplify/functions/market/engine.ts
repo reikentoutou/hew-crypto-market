@@ -81,6 +81,7 @@ export interface Holding {
   atoms: string
   boughtAtoms: string
   soldAtoms: string
+  costAtoms?: string
 }
 export interface Account {
   pk: typeof ACCOUNTS_PK
@@ -193,6 +194,33 @@ export function validateOrder(payload: Record<string, unknown>): Order {
 export const wallet = (account: Account) =>
   account.cashAtoms === undefined ? BigInt(account.cash) * scale : BigInt(account.cashAtoms)
 const emptyHolding: Holding = { atoms: '0', boughtAtoms: '0', soldAtoms: '0' }
+export function holdingCost(h: Holding): bigint | null {
+  if (h.atoms === '0') return 0n
+  if (h.costAtoms !== undefined) return BigInt(h.costAtoms)
+  // Older accounts persisted lifetime purchases, which are exact until the first sale.
+  return h.soldAtoms === '0' ? BigInt(h.boughtAtoms) : null
+}
+
+export function applySpotFill(h: Holding = emptyHolding, fill: Fill): Holding {
+  const held = BigInt(h.atoms)
+  const quantity = stockAtoms(fill.quantity)
+  const settled = stockAtoms(fill.settled_amount)
+  const buying = fill.side === 'buy'
+  const remaining = held + (buying ? quantity : -quantity)
+  const prior = holdingCost(h)
+  let cost = prior
+  if (remaining === 0n) cost = 0n
+  else if (prior !== null) {
+    // Allocate the original cost proportionally; sale proceeds are realized separately.
+    cost = buying ? prior + settled : (prior * remaining + held / 2n) / held
+  }
+  return {
+    atoms: String(remaining),
+    boughtAtoms: String(BigInt(h.boughtAtoms) + (buying ? settled : 0n)),
+    soldAtoms: String(BigInt(h.soldAtoms) + (buying ? 0n : settled)),
+    ...(cost === null ? {} : { costAtoms: String(cost) }),
+  }
+}
 function availableToSell(account: Account, symbol: MarketSymbol) {
   const held = BigInt(account.positions[symbol]?.atoms ?? '0')
   const unlocked = account.kind === 'operator' && isInstrument(symbol) ? held - locked : held
@@ -326,7 +354,7 @@ export function execute(head: Head, account: Account, order: Order, step: unknow
     throw new MarketError(400, 'invalid_quote', '見積りを確認してください。')
   if (quoteStep(head, order.symbol, now) !== step)
     throw new MarketError(409, 'price_changed', '価格が更新されました。もう一度見積りを確認してください。')
-  const { quote, pools, atoms, settled, remaining, volumes, before, after } = calculate(
+  const { quote, pools, remaining, volumes, before, after } = calculate(
     head,
     account,
     order,
@@ -341,8 +369,6 @@ export function execute(head: Head, account: Account, order: Order, step: unknow
     step: quote.step,
     executed_at: time,
   }
-  const h = account.positions[order.symbol] ?? emptyHolding
-  const buying = order.side === 'buy'
   const nextAccount: Account = {
     ...account,
     cash: quote.balance_after,
@@ -350,11 +376,7 @@ export function execute(head: Head, account: Account, order: Order, step: unknow
     count: account.count + 1,
     positions: {
       ...account.positions,
-      [order.symbol]: {
-        atoms: String(BigInt(h.atoms) + (buying ? atoms : -atoms)),
-        boughtAtoms: String(BigInt(h.boughtAtoms) + (buying ? settled : 0n)),
-        soldAtoms: String(BigInt(h.soldAtoms) + (buying ? 0n : settled)),
-      },
+      [order.symbol]: applySpotFill(account.positions[order.symbol], fill),
     },
     recent: [fill, ...account.recent].slice(0, 60),
   }
@@ -485,10 +507,25 @@ export function valuation(account: Account, head: Head, now: number) {
 export function portfolio(head: Head, account: Account, now: number): Portfolio {
   const market = snapshot(head, now),
     v = valuation(account, head, now)
+  function position(row: MarketRow): Position {
+    const holding = account.positions[row.symbol] ?? emptyHolding
+    const quantity = BigInt(holding.atoms)
+    const price = stockAtoms(row.price)
+    const mark = (price * quantity) / scale
+    const cost = quantity ? holdingCost(holding) : null
+    return {
+      ...row,
+      ...v.positions[row.symbol],
+      change_amount: fixed(price - opening(row.symbol)),
+      average_cost: cost === null ? null : fixed((cost * scale) / quantity),
+      unrealized_profit: cost === null ? null : fixed(mark - cost),
+      unrealized_return_pct: cost ? returns(mark, cost) : null,
+    }
+  }
   return {
     ...market,
-    tokens: market.tokens.map((row) => ({ ...row, ...v.positions[row.symbol] })),
-    indices: market.indices.map((row) => ({ ...row, ...v.positions[row.symbol] })),
+    tokens: market.tokens.map(position),
+    indices: market.indices.map(position),
     player_id: account.sk,
     entry_id: account.sk,
     nickname: account.nickname,

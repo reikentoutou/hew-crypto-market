@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import MarginDesk from '../components/MarginDesk.vue'
 import MarginHistory from '../components/MarginHistory.vue'
+import SpotHoldings from '../components/SpotHoldings.vue'
 import { marginActionLabel } from '../composables/marginLabels'
 import { signedIn } from '../auth'
 import type { Portfolio } from '../../shared/market'
@@ -111,23 +112,6 @@ function onJoined(value: Portfolio) {
           </div>
         </dl>
       </section>
-      <section class="panel benchmark">
-        <div class="panel-top"><h2>参加時からの収益率</h2></div>
-        <div class="comparison">
-          <div>
-            <small>資産</small>
-            <strong :class="trend(state.return_pct)">
-              {{ percent(state.return_pct) }}
-            </strong>
-          </div>
-          <div>
-            <small>全学部指数</small>
-            <strong :class="trend(state.benchmark_return_pct)">
-              {{ percent(state.benchmark_return_pct) }}
-            </strong>
-          </div>
-        </div>
-      </section>
       <section class="panel">
         <div class="tabs" role="group" aria-label="資産の表示切替">
           <button
@@ -143,31 +127,11 @@ function onJoined(value: Portfolio) {
             取引履歴
           </button>
         </div>
-        <template v-if="pane === 'positions'">
-          <p v-if="!positions.length" class="empty">
-            保有銘柄なし
-            <RouterLink to="/">銘柄を探す</RouterLink>
-          </p>
-          <div v-else class="data-table holdings">
-            <div class="table-row table-head">
-              <span>銘柄</span>
-              <span>保有数量</span>
-              <span>清算価値</span>
-            </div>
-            <RouterLink
-              class="table-row"
-              v-for="item in positions"
-              :key="item.symbol"
-              :to="'/market/' + item.symbol"
-            >
-              <strong>{{ item.name }}</strong>
-              <span>
-                {{ quantity(item.quantity) }} {{ positionUnit(item.symbol) }}
-              </span>
-              <span>{{ quantity(item.value) }}</span>
-            </RouterLink>
-          </div>
-        </template>
+        <SpotHoldings
+          v-if="pane === 'positions'"
+          :positions="positions"
+          :as-of="state.server_time"
+        />
         <template v-else-if="pane === 'margin'">
           <p v-if="lastAutomatic" class="notice">
             {{ marginActionLabel(lastAutomatic) }} ·
@@ -241,6 +205,23 @@ function onJoined(value: Portfolio) {
             </article>
           </div>
         </template>
+      </section>
+      <section class="panel benchmark">
+        <div class="panel-top"><h2>参加時からの収益率</h2></div>
+        <div class="comparison">
+          <div>
+            <small>資産</small>
+            <strong :class="trend(state.return_pct)">
+              {{ percent(state.return_pct) }}
+            </strong>
+          </div>
+          <div>
+            <small>全学部指数</small>
+            <strong :class="trend(state.benchmark_return_pct)">
+              {{ percent(state.benchmark_return_pct) }}
+            </strong>
+          </div>
+        </div>
       </section>
     </template>
     <p v-else-if="!query.error.value" class="notice" role="status">

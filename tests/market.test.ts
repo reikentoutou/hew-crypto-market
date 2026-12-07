@@ -5,6 +5,7 @@ import { principal } from '../amplify/functions/market/http'
 import {
   ACCOUNTS_PK,
   MARKET_HEAD_SK,
+  applySpotFill,
   type Account,
   type Head,
   calculate,
@@ -26,7 +27,7 @@ import {
 import { baskets } from '../amplify/functions/market/basket'
 import { legSettlement, marginal, stockAtoms } from '../amplify/functions/market/curve'
 import { basePricesAt, replayLength, replaySourceTime } from '../amplify/functions/market/replay'
-import { symbols, indexSymbols, type MarketSymbol, instruments } from '../shared/market'
+import { symbols, indexSymbols, type Fill, type MarketSymbol, instruments } from '../shared/market'
 import { operatorOpeningShares, operatorLockedShares } from '../shared/treasury'
 const account = (): Account => ({
   pk: ACCOUNTS_PK,
@@ -149,6 +150,49 @@ test('portfolio liquidates overlapping index and direct exposures on each compon
   const before = JSON.stringify(a)
   valuation(a, h, 120)
   assert.equal(JSON.stringify(a), before)
+})
+test('spot cost follows moving-average fills, survives partial sales, and resets after closing', () => {
+  const fill = (side: 'buy' | 'sell', quantity: string, settled_amount: string): Fill => ({
+    ...order('GAME', side), quantity, settled_amount, price: '0', step: 0, executed_at: 0,
+  })
+  const first = applySpotFill(undefined, fill('buy', '10', '120'))
+  const second = applySpotFill(first, fill('buy', '5', '90'))
+  const partial = applySpotFill(second, fill('sell', '6', '120'))
+  assert.equal(partial.costAtoms, String(126n * scale))
+  const a = account()
+  a.positions.GAME = partial
+  const row = portfolio(newHead(0), a, 0).tokens.find((r) => r.symbol === 'GAME')!
+  assert.equal(row.average_cost, '14.00000000')
+  assert.equal(row.unrealized_profit, '54.00000000')
+  assert.equal(row.unrealized_return_pct, '42.85714285')
+  assert.equal(row.change_amount, '0.00000000')
+  const flat = applySpotFill(partial, fill('sell', '9', '270'))
+  assert.equal(flat.costAtoms, '0')
+  a.positions.GAME = flat
+  const empty = portfolio(newHead(0), a, 0).tokens[0]
+  assert.equal(empty.average_cost, null)
+  assert.equal(empty.unrealized_return_pct, null)
+  const rebought = applySpotFill(flat, fill('buy', '2.5', '65'))
+  a.positions.GAME = rebought
+  const reopened = portfolio(newHead(0), a, 0).tokens[0]
+  assert.equal(reopened.average_cost, '26.00000000')
+  assert.equal(reopened.unrealized_profit, '-15.00000000')
+  assert.equal(reopened.unrealized_return_pct, '-23.07692307')
+})
+test('index units have a marked return, independent of the basket liquidation and market change', () => {
+  const buy = submit(newHead(0), account(), 'IT_INDEX', 'buy', 500)
+  for (const at of [0, 360]) {
+    const p = portfolio(buy.nextHead, buy.nextAccount, at)
+    const row = p.indices.find((s) => s.symbol === 'IT_INDEX')!
+    const price = levelsAt(buy.nextHead, at).IT_INDEX
+    const cost = stockAtoms(buy.fill.settled_amount)
+    const marked = price * stockAtoms(buy.fill.quantity) / scale
+    assert.equal(row.average_cost, buy.fill.price)
+    assert.equal(row.change_amount, fixed(price - 100n * scale))
+    assert.equal(row.unrealized_profit, fixed(marked - cost))
+    assert.equal(row.unrealized_return_pct, fixed((marked - cost) * 100n * scale / cost))
+    assert.ok(stockAtoms(row.value) < marked)
+  }
 })
 test('historical source minute, constituent revisions and closing freeze are enforced', () => {
   const h = newHead(37, 155),

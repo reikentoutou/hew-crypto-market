@@ -20,11 +20,14 @@ import {
 import {
   ACCOUNTS_PK,
   MARKET_HEAD_SK,
+  allSymbols,
+  applySpotFill,
   type Account,
   type Head,
   calculate,
   execute,
   fixed,
+  holdingCost,
   levelsAt,
   levelsFromFlow,
   netFlows,
@@ -39,7 +42,8 @@ import {
   valuation,
 } from './engine'
 
-import { operatorId } from './treasury'
+import { openingTreasury, operatorId } from './treasury'
+import { stockAtoms } from './curve'
 import { breachedPositions, calculateMargin, executeMargin, requireMarginOpeningAvailable, validateMarginOrder } from './margin'
 import type { MarginFill, MarginOrder } from '../../../shared/margin'
 import {
@@ -155,6 +159,9 @@ const rankCache = new Map<
 >()
 
 export class DynamoMarket {
+  // Each store is tied to one table. Cache only expensive, verified legacy
+  // replays while a player views their portfolio without placing another order.
+  private readonly legacyCosts = new Map<string, { count: number; positions: Account['positions'] }>()
   constructor(
     private db: DynamoDBDocumentClient,
     private table: string,
@@ -237,6 +244,52 @@ export class DynamoMarket {
         ExpressionAttributeValues: { ':expected': prior.count },
       },
     }
+  }
+  private async withHoldingCosts(head: Head, account: Account): Promise<Account> {
+    const missing = allSymbols.filter((s) => {
+      const h = account.positions[s]
+      return h && holdingCost(h) === null
+    })
+    if (!missing.length) return account
+    // Recent spot fills are newest first and capped at 60. Pin a longer ledger
+    // read to the market sequence from the same transactional account snapshot.
+    const needsLedger = account.recent.length === 60 && account.count > account.recent.length
+    const cached = this.legacyCosts.get(account.sk)
+    if (needsLedger && cached?.count === account.count)
+      return { ...account, positions: cached.positions }
+    const fills: Fill[] = needsLedger
+      ? (await this.range(fillsKey(account.sk, 0).pk, 'FILL#', fillsKey(account.sk, head.seq).sk))
+          .filter((row) => row.kind !== 'margin')
+          .map((row) => row.fill as Fill)
+      : [...account.recent].reverse()
+    const openingPositions = account.kind === 'operator' ? openingTreasury(head.opened).positions : {}
+    const positions = { ...account.positions }
+    for (const symbol of missing) {
+      let rebuilt = openingPositions[symbol]
+      for (const fill of fills) {
+        if (fill.symbol !== symbol) continue
+        if (fill.side === 'sell' && stockAtoms(fill.quantity) > BigInt(rebuilt?.atoms ?? 0)) {
+          rebuilt = undefined
+          break
+        }
+        rebuilt = applySpotFill(rebuilt, fill)
+      }
+      const h = positions[symbol]!
+      // An incomplete legacy ledger cannot supply a reliable acquisition cost.
+      if (
+        rebuilt?.costAtoms !== undefined &&
+        rebuilt.atoms === h.atoms &&
+        rebuilt.boughtAtoms === h.boughtAtoms &&
+        rebuilt.soldAtoms === h.soldAtoms
+      ) {
+        positions[symbol] = { ...h, costAtoms: rebuilt.costAtoms }
+      }
+    }
+    if (needsLedger && missing.every((symbol) => positions[symbol]!.costAtoms !== undefined)) {
+      if (this.legacyCosts.size >= 64) this.legacyCosts.delete(this.legacyCosts.keys().next().value!)
+      this.legacyCosts.set(account.sk, { count: account.count, positions })
+    }
+    return { ...account, positions }
   }
 
   private riskAfterTrade(
@@ -384,7 +437,8 @@ export class DynamoMarket {
       const account = player as Account
       if (receipt) {
         if (receipt.kind !== 'margin' || !isDeepStrictEqual(receipt.order, order)) throw differentOrder()
-        return { fills: receipt.fills as MarginFill[], state: portfolio(head, account, now) }
+        const restored = await this.withHoldingCosts(head, account)
+        return { fills: receipt.fills as MarginFill[], state: portfolio(head, restored, now) }
       }
       requireMarginOpeningAvailable(order)
       const acceptedAt = Math.max(this.clock?.() ?? now, head.risk?.through ?? head.last)
@@ -524,7 +578,7 @@ export class DynamoMarket {
       const head = requireHead(headItem)
       if (playerItem) {
         requireSettledAtClose(head, now)
-        return portfolio(head, playerItem as Account, now)
+        return portfolio(head, await this.withHoldingCosts(head, playerItem as Account), now)
       }
       if (marketStatus(head, this.clock?.() ?? now) !== 'active')
         throw new MarketError(409, 'market_closed', '現在は取引期間外です。')
@@ -560,7 +614,7 @@ export class DynamoMarket {
     const [head, account] = await this.read([marketKey, accountKey(id)])
     if (!account || !head) throw missing()
     requireSettledAtClose(head as RiskHead, now)
-    return portfolio(head as Head, account as Account, now)
+    return portfolio(head as Head, await this.withHoldingCosts(head as Head, account as Account), now)
   }
   async quote(id: string, payload: Row, now: number) {
     const [head, account] = await this.read([marketKey, accountKey(id)])
@@ -574,7 +628,7 @@ export class DynamoMarket {
       const [headItem, playerItem, receipt] = await this.read([marketKey, accountKey(id), receiptKey])
       if (!headItem || !playerItem) throw missing()
       const head = headItem as RiskHead,
-        account = playerItem as Account
+        account = await this.withHoldingCosts(head, playerItem as Account)
       if (receipt) {
         const fill = receipt.fill as Fill
         if (!fill || fill.symbol !== order.symbol || fill.side !== order.side || fill.amount !== order.amount)

@@ -153,6 +153,10 @@ export interface Position extends MarketRow {
   available_quantity: string
   quantity: string
   value: string
+  change_amount: string
+  average_cost: string | null
+  unrealized_profit: string | null
+  unrealized_return_pct: string | null
   bought: number
   sold: number
   profit: string

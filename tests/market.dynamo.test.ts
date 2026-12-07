@@ -8,10 +8,11 @@ import {
   waitUntilTableExists,
 } from '@aws-sdk/client-dynamodb'
 import { DynamoDBDocumentClient, GetCommand, PutCommand } from '@aws-sdk/lib-dynamodb'
-import { newHead, MARKET_HEAD_SK, levelsAt, replayMinute, fixed } from '../amplify/functions/market/engine'
+import { newHead, ACCOUNTS_PK, MARKET_HEAD_SK, levelsAt, replayMinute, fixed } from '../amplify/functions/market/engine'
+import { stockAtoms } from '../amplify/functions/market/curve'
 import { DynamoMarket } from '../amplify/functions/market/store'
 import { openingTreasury, operatorId } from '../amplify/functions/market/treasury'
-import { symbols, type MarketSymbol, type Order } from '../shared/market'
+import { symbols, type Fill, type MarketSymbol, type Order } from '../shared/market'
 
 const endpoint = process.env.HEW_TEST_DYNAMODB_ENDPOINT
 const order = (symbol: MarketSymbol, side: 'buy' | 'sell' = 'buy', amount: 100 | 300 | 500 = 100): Order => ({
@@ -195,6 +196,39 @@ test(
       assert.deepEqual((await market.trade(id, same, close + 600)).trade, a.trade)
       assert.equal(replayMinute(head, close), replayMinute(head, close + 600))
       assert.deepEqual(await get('MARKET', 'HEAD#ISSUE2'), old)
+
+      // An old account's first purchase can predate its 60 displayed fills.
+      // Margin fills and spot fills newer than the account/head snapshot must be excluded.
+      const legacyId = 'issuer#legacy'
+      const fill = (side: 'buy' | 'sell', quantity: string, settled_amount: string): Fill => ({
+        ...order('GAME', side), quantity, settled_amount, price: '14', step: 0, executed_at: start,
+      })
+      const ledger = [fill('buy', '10', '120'), fill('buy', '5', '90'), fill('sell', '6', '120'),
+        ...Array.from({ length: 58 }, () => fill('buy', '1', '14'))]
+      const fillRecord = (seq: number) => ({
+        pk: 'PLAYER#ISSUE3#' + legacyId,
+        sk: 'FILL#' + String(seq).padStart(16, '0'),
+      })
+      await Promise.all(ledger.map((fill, i) => put({ ...fillRecord(i + 1), fill })))
+      await put({ ...fillRecord(62), kind: 'margin', fill: { symbol: 'GAME' } })
+      await put({ ...fillRecord(63), fill: fill('buy', '1', '22') })
+      await put({ ...head, seq: 62 })
+      const legacy = {
+        pk: ACCOUNTS_PK, sk: legacyId, nickname: '移行テスト', joined: start,
+        initial: 1000, cash: 500, benchmark: String(stockAtoms(100)), count: 62,
+        positions: { GAME: { atoms: String(stockAtoms(67)), boughtAtoms: String(stockAtoms(1022)), soldAtoms: String(stockAtoms(120)) } },
+        recent: ledger.slice(-60).reverse(),
+      }
+      await put(legacy)
+      const recovered = (await market.state(legacyId, start)).tokens[0]
+      assert.equal(recovered.average_cost, '14.00000000')
+      assert.equal(recovered.unrealized_profit, '402.00000000')
+      await put({ ...head, seq: 63 })
+      const nextBuy = await trade(legacyId, order('GAME'), start)
+      const saved = (await get(ACCOUNTS_PK, legacyId))!.positions.GAME
+      assert.equal(saved.costAtoms, String(stockAtoms(938) + stockAtoms(nextBuy.trade.settled_amount)))
+      assert.equal(nextBuy.state.tokens[0].average_cost, fixed(BigInt(saved.costAtoms) * 100000000n / BigInt(saved.atoms)))
+
       await put({ ...head, sk: MARKET_HEAD_SK, pricingModel: 'incompatible' })
       await assert.rejects(market.market(start), { code: 'incompatible_market' })
       await assert.rejects(market.ranks(start), { code: 'incompatible_market' })
