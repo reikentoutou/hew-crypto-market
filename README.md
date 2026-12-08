@@ -2,7 +2,7 @@
 
 HEWの会期中、毎日24時間取引できる日本語の模擬取引アプリです。参加者は1,000 HEWCoinで7つの学校銘柄と2つの指数を売買します。2024年の実際の分足データに沿って1分ごとに基準価格が進み、展示中の売買が各株価に最大±5%の影響を与えます。
 
-[開発用マーケット](https://dev.dx2uty2t7dil9.amplifyapp.com/) ・ [開発用の運営画面](https://dev.dx2uty2t7dil9.amplifyapp.com/admin)
+[開発用マーケット](https://dev.d26o3l35ia67f8.amplifyapp.com/) ・ [開発用の運営画面](https://dev.d26o3l35ia67f8.amplifyapp.com/admin)
 
 ## 発表とデモ
 
